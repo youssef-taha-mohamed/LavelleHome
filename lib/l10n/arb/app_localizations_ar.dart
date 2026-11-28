@@ -149,9 +149,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get camera => 'الكاميرا';
 
   @override
-  String get cancel => 'إلغاء';
-
-  @override
   String get cart => 'Cart';
 
   @override
@@ -305,9 +302,6 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get day => 'يوم';
-
-  @override
-  String get delete => 'حذف';
 
   @override
   String get delete_account => 'حذف الحساب';
@@ -1826,7 +1820,20 @@ class AppLocalizationsAr extends AppLocalizations {
   String get finish_default => 'افتراضي';
 
   @override
-  String get delete_address => 'حذف العنوان';
+  String get pickup_address => 'عنوان الاستلام';
+
+  @override
+  String get pickup_address_hint =>
+      'اختر العنوان الذي نستلم منه الطلب ونسلّمه عليه';
+
+  @override
+  String get selected_address => 'العنوان المختار';
+
+  @override
+  String get select_address_first => 'اختر عنوان الاستلام للمتابعة';
+
+  @override
+  String get add_address_to_order => 'أضف عنوانك لنستلم الطلب منه';
 
   @override
   String get edit_address => 'تعديل العنوان';
@@ -1835,21 +1842,14 @@ class AppLocalizationsAr extends AppLocalizations {
   String get save_address => 'حفظ العنوان';
 
   @override
-  String get delete_address_message =>
-      'هل أنت متأكد من رغبتك في حذف هذا العنوان؟';
+  String get delete_address => 'حذف العنوان';
 
   @override
-  String get pickup_address => 'عنوان الاستلام';
+  String get delete_address_message => 'هل تريد حذف هذا العنوان نهائياً؟';
 
   @override
-  String get pickup_address_hint => 'اختر العنوان الذي سنستلم منه الملابس';
+  String get delete => 'حذف';
 
   @override
-  String get add_address_to_order => 'أضف عنواناً لإتمام طلبك';
-
-  @override
-  String get selected_address => 'العنوان المختار';
-
-  @override
-  String get select_address_first => 'اختر عنواناً أولاً';
+  String get cancel => 'إلغاء';
 }

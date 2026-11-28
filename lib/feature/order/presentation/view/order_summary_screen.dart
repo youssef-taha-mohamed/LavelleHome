@@ -1,4 +1,5 @@
 import '../../../../shared/widgets/shared_widgets.dart';
+import '../../../address/presentation/view/addresses_screen.dart';
 import '../../../laundry/data/laundry_details.dart';
 import '../../../laundry/presentation/view/widgets/laundry_details_section.dart';
 import '../../domain/order_config.dart';
@@ -413,14 +414,7 @@ class _ContinueBar extends StatelessWidget {
                 icon: Icons.arrow_forward_rounded,
                 expand: false,
                 height: 50,
-                onTap: () {
-                  // TODO(خطوة 8): افتح اختيار عنوان الاستلام
-                  ScaffoldMessenger.of(context).showSnackBar(
-                    const SnackBar(
-                      content: Text('Step 8 · Address selection — next step'),
-                    ),
-                  );
-                },
+                onTap: () => openAddressSelection(context),
               ),
             ],
           ),

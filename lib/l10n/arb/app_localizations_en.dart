@@ -150,9 +150,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get camera => 'Camera';
 
   @override
-  String get cancel => 'Cancel';
-
-  @override
   String get cart => 'Cart';
 
   @override
@@ -307,9 +304,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get day => 'day';
-
-  @override
-  String get delete => 'Delete';
 
   @override
   String get delete_account => 'Delete Account';
@@ -1838,7 +1832,21 @@ class AppLocalizationsEn extends AppLocalizations {
   String get finish_default => 'Default';
 
   @override
-  String get delete_address => 'Delete address';
+  String get pickup_address => 'Pickup address';
+
+  @override
+  String get pickup_address_hint =>
+      'Choose the address where we\'ll pick up and deliver your order';
+
+  @override
+  String get selected_address => 'Selected address';
+
+  @override
+  String get select_address_first => 'Select a pickup address to continue';
+
+  @override
+  String get add_address_to_order =>
+      'Add your address so we can pick up your order';
 
   @override
   String get edit_address => 'Edit address';
@@ -1847,21 +1855,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String get save_address => 'Save address';
 
   @override
+  String get delete_address => 'Delete address';
+
+  @override
   String get delete_address_message =>
-      'Are you sure you want to delete this address?';
+      'Do you want to permanently delete this address?';
 
   @override
-  String get pickup_address => 'Pickup address';
+  String get delete => 'Delete';
 
   @override
-  String get pickup_address_hint => 'Choose where we\'ll pick up your laundry';
-
-  @override
-  String get add_address_to_order => 'Add an address to complete your order';
-
-  @override
-  String get selected_address => 'Selected address';
-
-  @override
-  String get select_address_first => 'Select an address first';
+  String get cancel => 'Cancel';
 }

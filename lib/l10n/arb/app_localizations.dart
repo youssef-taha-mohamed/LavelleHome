@@ -370,12 +370,6 @@ abstract class AppLocalizations {
   /// **'Camera'**
   String get camera;
 
-  /// No description provided for @cancel.
-  ///
-  /// In en, this message translates to:
-  /// **'Cancel'**
-  String get cancel;
-
   /// No description provided for @cart.
   ///
   /// In en, this message translates to:
@@ -663,12 +657,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'day'**
   String get day;
-
-  /// No description provided for @delete.
-  ///
-  /// In en, this message translates to:
-  /// **'Delete'**
-  String get delete;
 
   /// No description provided for @delete_account.
   ///
@@ -3562,11 +3550,35 @@ abstract class AppLocalizations {
   /// **'Default'**
   String get finish_default;
 
-  /// No description provided for @delete_address.
+  /// No description provided for @pickup_address.
   ///
   /// In en, this message translates to:
-  /// **'Delete address'**
-  String get delete_address;
+  /// **'Pickup address'**
+  String get pickup_address;
+
+  /// No description provided for @pickup_address_hint.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose the address where we\'ll pick up and deliver your order'**
+  String get pickup_address_hint;
+
+  /// No description provided for @selected_address.
+  ///
+  /// In en, this message translates to:
+  /// **'Selected address'**
+  String get selected_address;
+
+  /// No description provided for @select_address_first.
+  ///
+  /// In en, this message translates to:
+  /// **'Select a pickup address to continue'**
+  String get select_address_first;
+
+  /// No description provided for @add_address_to_order.
+  ///
+  /// In en, this message translates to:
+  /// **'Add your address so we can pick up your order'**
+  String get add_address_to_order;
 
   /// No description provided for @edit_address.
   ///
@@ -3580,41 +3592,29 @@ abstract class AppLocalizations {
   /// **'Save address'**
   String get save_address;
 
+  /// No description provided for @delete_address.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete address'**
+  String get delete_address;
+
   /// No description provided for @delete_address_message.
   ///
   /// In en, this message translates to:
-  /// **'Are you sure you want to delete this address?'**
+  /// **'Do you want to permanently delete this address?'**
   String get delete_address_message;
 
-  /// No description provided for @pickup_address.
+  /// No description provided for @delete.
   ///
   /// In en, this message translates to:
-  /// **'Pickup address'**
-  String get pickup_address;
+  /// **'Delete'**
+  String get delete;
 
-  /// No description provided for @pickup_address_hint.
+  /// No description provided for @cancel.
   ///
   /// In en, this message translates to:
-  /// **'Choose where we\'ll pick up your laundry'**
-  String get pickup_address_hint;
-
-  /// No description provided for @add_address_to_order.
-  ///
-  /// In en, this message translates to:
-  /// **'Add an address to complete your order'**
-  String get add_address_to_order;
-
-  /// No description provided for @selected_address.
-  ///
-  /// In en, this message translates to:
-  /// **'Selected address'**
-  String get selected_address;
-
-  /// No description provided for @select_address_first.
-  ///
-  /// In en, this message translates to:
-  /// **'Select an address first'**
-  String get select_address_first;
+  /// **'Cancel'**
+  String get cancel;
 }
 
 class _AppLocalizationsDelegate
