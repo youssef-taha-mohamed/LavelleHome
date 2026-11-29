@@ -1960,4 +1960,23 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get rate_laundry => 'تقييم المغسلة';
+
+  @override
+  String get order_mode_quick => 'طلب سريع';
+
+  @override
+  String get order_mode_detailed => 'تفصيل القطع';
+
+  @override
+  String get quick_order_hint =>
+      'اختر الخدمات التي تحتاجها وأرسل طلبك مباشرة للمغسلة';
+
+  @override
+  String get send_request => 'إرسال الطلب';
+
+  @override
+  String get request_sent_success => 'تم إرسال طلبك للمغسلة بنجاح';
+
+  @override
+  String get order_notes_hint => 'أضف ملاحظات للمغسلة (اختياري)';
 }

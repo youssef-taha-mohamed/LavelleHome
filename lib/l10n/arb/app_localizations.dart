@@ -3831,6 +3831,42 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Rate laundry'**
   String get rate_laundry;
+
+  /// No description provided for @order_mode_quick.
+  ///
+  /// In en, this message translates to:
+  /// **'Quick request'**
+  String get order_mode_quick;
+
+  /// No description provided for @order_mode_detailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Detailed items'**
+  String get order_mode_detailed;
+
+  /// No description provided for @quick_order_hint.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose the services you need and send a request directly to the laundry'**
+  String get quick_order_hint;
+
+  /// No description provided for @send_request.
+  ///
+  /// In en, this message translates to:
+  /// **'Send request'**
+  String get send_request;
+
+  /// No description provided for @request_sent_success.
+  ///
+  /// In en, this message translates to:
+  /// **'Your request has been sent to the laundry'**
+  String get request_sent_success;
+
+  /// No description provided for @order_notes_hint.
+  ///
+  /// In en, this message translates to:
+  /// **'Add notes for the laundry (optional)'**
+  String get order_notes_hint;
 }
 
 class _AppLocalizationsDelegate

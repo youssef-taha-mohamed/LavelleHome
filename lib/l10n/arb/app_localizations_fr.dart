@@ -2007,4 +2007,25 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get rate_laundry => 'Évaluer la blanchisserie';
+
+  @override
+  String get order_mode_quick => 'Demande rapide';
+
+  @override
+  String get order_mode_detailed => 'Détail des articles';
+
+  @override
+  String get quick_order_hint =>
+      'Choisissez les services souhaités et envoyez la demande directement';
+
+  @override
+  String get send_request => 'Envoyer la demande';
+
+  @override
+  String get request_sent_success =>
+      'Votre demande a été envoyée à la blanchisserie';
+
+  @override
+  String get order_notes_hint =>
+      'Ajouter des notes pour la blanchisserie (optionnel)';
 }

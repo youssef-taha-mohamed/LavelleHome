@@ -1976,4 +1976,24 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get rate_laundry => 'Rate laundry';
+
+  @override
+  String get order_mode_quick => 'Quick request';
+
+  @override
+  String get order_mode_detailed => 'Detailed items';
+
+  @override
+  String get quick_order_hint =>
+      'Choose the services you need and send a request directly to the laundry';
+
+  @override
+  String get send_request => 'Send request';
+
+  @override
+  String get request_sent_success =>
+      'Your request has been sent to the laundry';
+
+  @override
+  String get order_notes_hint => 'Add notes for the laundry (optional)';
 }

@@ -9,6 +9,7 @@ class OrderDraftState {
   /// عنوان الاستلام والتسليم (عنوان محفوظ كامل)
   final SavedAddress? pickupAddress;
   final Map<String, OrderLine> lines;
+  final Set<String> quickGroupIds;
 
   const OrderDraftState({
     this.laundryId,
@@ -16,11 +17,13 @@ class OrderDraftState {
     this.deliveryFee,
     this.pickupAddress,
     this.lines = const {},
+    this.quickGroupIds = const {},
   });
 
   List<OrderLine> get items => lines.values.toList();
   int get lineCount => lines.length;
   bool get isEmpty => lines.isEmpty;
+  bool get hasQuickSelection => quickGroupIds.isNotEmpty;
 
   double get subtotal => lines.values.fold(0, (sum, l) => sum + l.total);
 
@@ -41,5 +44,16 @@ class OrderDraftState {
     deliveryFee: deliveryFee,
     pickupAddress: pickupAddress,
     lines: lines,
+    quickGroupIds: quickGroupIds,
   );
+
+  OrderDraftState withQuickGroupIds(Set<String> quickGroupIds) =>
+      OrderDraftState(
+        laundryId: laundryId,
+        laundryName: laundryName,
+        deliveryFee: deliveryFee,
+        pickupAddress: pickupAddress,
+        lines: lines,
+        quickGroupIds: quickGroupIds,
+      );
 }

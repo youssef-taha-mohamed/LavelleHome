@@ -30,6 +30,7 @@ class OrderDraftCubit extends Cubit<OrderDraftState> {
         deliveryFee: deliveryFee,
         pickupAddress: state.pickupAddress,
         lines: same ? state.lines : const {},
+        quickGroupIds: same ? state.quickGroupIds : const {},
       ),
     );
   }
@@ -43,8 +44,15 @@ class OrderDraftCubit extends Cubit<OrderDraftState> {
         deliveryFee: state.deliveryFee,
         pickupAddress: address,
         lines: state.lines,
+        quickGroupIds: state.quickGroupIds,
       ),
     );
+  }
+
+  void toggleQuickGroup(String groupId) {
+    final next = Set<String>.of(state.quickGroupIds);
+    if (!next.add(groupId)) next.remove(groupId);
+    emit(state.withQuickGroupIds(next));
   }
 
   void setQuantity(
