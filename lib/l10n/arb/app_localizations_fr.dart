@@ -2028,4 +2028,55 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get order_cancelled_info => 'Cette commande a été annulée';
+
+  @override
+  String get tracking_hint_cancel_window =>
+      'Vous pouvez annuler votre commande avant sa réception par la blanchisserie';
+
+  @override
+  String get tracking_hint_driver_arriving =>
+      'Le livreur est en route pour récupérer votre commande';
+
+  @override
+  String get tracking_hint_driver_returning =>
+      'Le livreur est en route avec votre commande';
+
+  @override
+  String get tracking_hint_delivered =>
+      'Votre commande a été livrée, veuillez confirmer la réception';
+
+  @override
+  String get tracking_awaiting_you => 'En attente de votre confirmation';
+
+  @override
+  String get tracking_next_step => 'Étape suivante';
+
+  @override
+  String get tracking_auto_refresh => 'Mise à jour automatique';
+
+  @override
+  String get cancel_not_allowed => 'Cette commande ne peut plus être annulée';
+
+  @override
+  String get cancel_failed =>
+      'Impossible d\'annuler la commande, veuillez réessayer';
+
+  @override
+  String get cancelling_order => 'Annulation de votre commande...';
+
+  @override
+  String get order_cancelled_success => 'Commande annulée avec succès';
+
+  @override
+  String get cancel_order_message =>
+      'Voulez-vous vraiment annuler cette commande ?';
+
+  @override
+  String get confirm_cancel => 'Oui, annuler';
+
+  @override
+  String get keep_order => 'Garder la commande';
+
+  @override
+  String get close => 'Fermer';
 }

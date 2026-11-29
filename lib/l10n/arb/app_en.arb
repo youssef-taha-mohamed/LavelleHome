@@ -686,5 +686,20 @@
   "call_driver": "Call",
   "cannot_make_call": "Couldn't place the call",
   "contact_phone": "Contact phone",
-  "order_cancelled_info": "This order was cancelled"
+  "order_cancelled_info": "This order was cancelled",
+  "tracking_hint_cancel_window": "You can cancel your order before the laundry receives it",
+  "tracking_hint_driver_arriving": "The driver is on the way to pick up your order",
+  "tracking_hint_driver_returning": "The driver is on the way back with your order",
+  "tracking_hint_delivered": "Your order has been delivered, please confirm receipt",
+  "tracking_awaiting_you": "Awaiting your confirmation",
+  "tracking_next_step": "Next step",
+  "tracking_auto_refresh": "Updates automatically",
+  "cancel_not_allowed": "This order can no longer be cancelled",
+  "cancel_failed": "Could not cancel the order, please try again",
+  "cancelling_order": "Cancelling your order...",
+  "order_cancelled_success": "Order cancelled successfully",
+  "cancel_order_message": "Are you sure you want to cancel this order?",
+  "confirm_cancel": "Yes, cancel order",
+  "keep_order": "Keep order",
+  "close": "Close"
 }

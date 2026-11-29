@@ -572,5 +572,20 @@
   "call_driver": "اتصال",
   "cannot_make_call": "تعذّر إجراء الاتصال",
   "contact_phone": "رقم التواصل",
-  "order_cancelled_info": "تم إلغاء هذا الطلب"
+  "order_cancelled_info": "تم إلغاء هذا الطلب",
+  "tracking_hint_cancel_window": "يمكنك إلغاء الطلب قبل استلام المغسلة له",
+  "tracking_hint_driver_arriving": "المندوب في الطريق لاستلام طلبك",
+  "tracking_hint_driver_returning": "المندوب في الطريق لتسليم طلبك",
+  "tracking_hint_delivered": "تم تسليم طلبك، يرجى تأكيد الاستلام",
+  "tracking_awaiting_you": "بانتظار تأكيدك",
+  "tracking_next_step": "الخطوة التالية",
+  "tracking_auto_refresh": "يتم التحديث تلقائياً",
+  "cancel_not_allowed": "لا يمكن إلغاء هذا الطلب في هذه المرحلة",
+  "cancel_failed": "تعذر إلغاء الطلب، يرجى المحاولة مرة أخرى",
+  "cancelling_order": "جاري إلغاء الطلب...",
+  "order_cancelled_success": "تم إلغاء الطلب بنجاح",
+  "cancel_order_message": "هل أنت متأكد من رغبتك في إلغاء هذا الطلب؟",
+  "confirm_cancel": "نعم، إلغاء الطلب",
+  "keep_order": "الاحتفاظ بالطلب",
+  "close": "إغلاق"
 }

@@ -11,6 +11,8 @@ import '../../data/module/order_summary.dart';
 import '../../domain/repository/order_details_repository.dart';
 import '../cubits/details/order_details_cubit.dart';
 import 'order_status.dart';
+import 'order_tracking_screen.dart';
+import 'widgets/cancel_order_sheet.dart';
 import 'widgets/order_breakdown.dart';
 import 'widgets/order_items_section.dart';
 
@@ -471,8 +473,7 @@ class _DetailsContent extends StatelessWidget {
           Center(
             child: InkWell(
               borderRadius: BorderRadius.circular(20),
-              // TODO(خطوة 13): افتح نافذة تأكيد الإلغاء
-              onTap: () => _comingSoon(context, 'Step 13 · Cancel order'),
+              onTap: () => cancelOrderFlow(context, s),
               child: Container(
                 padding: const EdgeInsets.symmetric(
                   horizontal: 18,
@@ -831,8 +832,7 @@ class _ActionBar extends StatelessWidget {
     } else if (s.bucket == OrdersBucket.active) {
       label = l10n.track_order;
       icon = Icons.timeline_rounded;
-      // TODO(خطوة 13): افتح تتبع الطلب
-      onTap = () => _comingSoon(context, 'Step 13 · Order tracking');
+      onTap = () => openOrderTracking(context, order: summary);
     } else if (s == OrderStatus.completed &&
         details != null &&
         !details!.isRated) {

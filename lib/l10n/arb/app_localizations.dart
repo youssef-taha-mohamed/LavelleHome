@@ -3867,6 +3867,96 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'This order was cancelled'**
   String get order_cancelled_info;
+
+  /// No description provided for @tracking_hint_cancel_window.
+  ///
+  /// In en, this message translates to:
+  /// **'You can cancel your order before the laundry receives it'**
+  String get tracking_hint_cancel_window;
+
+  /// No description provided for @tracking_hint_driver_arriving.
+  ///
+  /// In en, this message translates to:
+  /// **'The driver is on the way to pick up your order'**
+  String get tracking_hint_driver_arriving;
+
+  /// No description provided for @tracking_hint_driver_returning.
+  ///
+  /// In en, this message translates to:
+  /// **'The driver is on the way back with your order'**
+  String get tracking_hint_driver_returning;
+
+  /// No description provided for @tracking_hint_delivered.
+  ///
+  /// In en, this message translates to:
+  /// **'Your order has been delivered, please confirm receipt'**
+  String get tracking_hint_delivered;
+
+  /// No description provided for @tracking_awaiting_you.
+  ///
+  /// In en, this message translates to:
+  /// **'Awaiting your confirmation'**
+  String get tracking_awaiting_you;
+
+  /// No description provided for @tracking_next_step.
+  ///
+  /// In en, this message translates to:
+  /// **'Next step'**
+  String get tracking_next_step;
+
+  /// No description provided for @tracking_auto_refresh.
+  ///
+  /// In en, this message translates to:
+  /// **'Updates automatically'**
+  String get tracking_auto_refresh;
+
+  /// No description provided for @cancel_not_allowed.
+  ///
+  /// In en, this message translates to:
+  /// **'This order can no longer be cancelled'**
+  String get cancel_not_allowed;
+
+  /// No description provided for @cancel_failed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not cancel the order, please try again'**
+  String get cancel_failed;
+
+  /// No description provided for @cancelling_order.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancelling your order...'**
+  String get cancelling_order;
+
+  /// No description provided for @order_cancelled_success.
+  ///
+  /// In en, this message translates to:
+  /// **'Order cancelled successfully'**
+  String get order_cancelled_success;
+
+  /// No description provided for @cancel_order_message.
+  ///
+  /// In en, this message translates to:
+  /// **'Are you sure you want to cancel this order?'**
+  String get cancel_order_message;
+
+  /// No description provided for @confirm_cancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Yes, cancel order'**
+  String get confirm_cancel;
+
+  /// No description provided for @keep_order.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep order'**
+  String get keep_order;
+
+  /// No description provided for @close.
+  ///
+  /// In en, this message translates to:
+  /// **'Close'**
+  String get close;
 }
 
 class _AppLocalizationsDelegate

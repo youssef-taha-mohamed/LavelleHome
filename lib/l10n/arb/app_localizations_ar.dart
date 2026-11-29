@@ -1979,4 +1979,51 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get order_cancelled_info => 'تم إلغاء هذا الطلب';
+
+  @override
+  String get tracking_hint_cancel_window =>
+      'يمكنك إلغاء الطلب قبل استلام المغسلة له';
+
+  @override
+  String get tracking_hint_driver_arriving => 'المندوب في الطريق لاستلام طلبك';
+
+  @override
+  String get tracking_hint_driver_returning => 'المندوب في الطريق لتسليم طلبك';
+
+  @override
+  String get tracking_hint_delivered => 'تم تسليم طلبك، يرجى تأكيد الاستلام';
+
+  @override
+  String get tracking_awaiting_you => 'بانتظار تأكيدك';
+
+  @override
+  String get tracking_next_step => 'الخطوة التالية';
+
+  @override
+  String get tracking_auto_refresh => 'يتم التحديث تلقائياً';
+
+  @override
+  String get cancel_not_allowed => 'لا يمكن إلغاء هذا الطلب في هذه المرحلة';
+
+  @override
+  String get cancel_failed => 'تعذر إلغاء الطلب، يرجى المحاولة مرة أخرى';
+
+  @override
+  String get cancelling_order => 'جاري إلغاء الطلب...';
+
+  @override
+  String get order_cancelled_success => 'تم إلغاء الطلب بنجاح';
+
+  @override
+  String get cancel_order_message =>
+      'هل أنت متأكد من رغبتك في إلغاء هذا الطلب؟';
+
+  @override
+  String get confirm_cancel => 'نعم، إلغاء الطلب';
+
+  @override
+  String get keep_order => 'الاحتفاظ بالطلب';
+
+  @override
+  String get close => 'إغلاق';
 }

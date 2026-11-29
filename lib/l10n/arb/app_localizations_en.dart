@@ -1996,4 +1996,54 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get order_cancelled_info => 'This order was cancelled';
+
+  @override
+  String get tracking_hint_cancel_window =>
+      'You can cancel your order before the laundry receives it';
+
+  @override
+  String get tracking_hint_driver_arriving =>
+      'The driver is on the way to pick up your order';
+
+  @override
+  String get tracking_hint_driver_returning =>
+      'The driver is on the way back with your order';
+
+  @override
+  String get tracking_hint_delivered =>
+      'Your order has been delivered, please confirm receipt';
+
+  @override
+  String get tracking_awaiting_you => 'Awaiting your confirmation';
+
+  @override
+  String get tracking_next_step => 'Next step';
+
+  @override
+  String get tracking_auto_refresh => 'Updates automatically';
+
+  @override
+  String get cancel_not_allowed => 'This order can no longer be cancelled';
+
+  @override
+  String get cancel_failed => 'Could not cancel the order, please try again';
+
+  @override
+  String get cancelling_order => 'Cancelling your order...';
+
+  @override
+  String get order_cancelled_success => 'Order cancelled successfully';
+
+  @override
+  String get cancel_order_message =>
+      'Are you sure you want to cancel this order?';
+
+  @override
+  String get confirm_cancel => 'Yes, cancel order';
+
+  @override
+  String get keep_order => 'Keep order';
+
+  @override
+  String get close => 'Close';
 }
