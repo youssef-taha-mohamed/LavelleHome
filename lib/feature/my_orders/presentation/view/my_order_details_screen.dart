@@ -12,6 +12,7 @@ import '../../domain/repository/order_details_repository.dart';
 import '../cubits/details/order_details_cubit.dart';
 import 'order_status.dart';
 import 'widgets/order_breakdown.dart';
+import 'widgets/order_items_section.dart';
 
 /// يفتح تفاصيل طلب. [order] هو الملخص من القائمة ليظهر الهيدر فوراً.
 Future<void> openOrderDetails(
@@ -86,13 +87,40 @@ class _DetailsView extends StatelessWidget {
                         child: const _BackButton(),
                       ),
                       const SizedBox(height: 14),
-                      MainText(
-                        l10n.order_details,
-                        fontSize: 24,
-                        fontWeight: FontWeight.w800,
-                        color: Colors.white,
+                      Row(
+                        spacing: 10,
+                        children: [
+                          Expanded(
+                            child: MainText(
+                              l10n.order_details,
+                              fontSize: 24,
+                              fontWeight: FontWeight.w900,
+                              color: Colors.white,
+                            ),
+                          ),
+                          if (summary != null)
+                            Container(
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 10,
+                                vertical: 5,
+                              ),
+                              decoration: BoxDecoration(
+                                color: Colors.white.withValues(alpha: 0.20),
+                                borderRadius: BorderRadius.circular(12),
+                                border: Border.all(
+                                  color: Colors.white.withValues(alpha: 0.28),
+                                ),
+                              ),
+                              child: MainText(
+                                '#${summary.reference}',
+                                fontSize: 12,
+                                fontWeight: FontWeight.w800,
+                                color: Colors.white,
+                              ),
+                            ),
+                        ],
                       ),
-                      const SizedBox(height: 26),
+                      const SizedBox(height: 22),
                       if (summary != null)
                         _StatusCard(summary: summary, details: state.details),
                       const SizedBox(height: 18),
@@ -169,72 +197,211 @@ class _StatusCard extends StatelessWidget {
         toneColor = t.accent;
     }
 
-    return LavelleCard(
-      borderColor: toneColor.withValues(alpha: 0.5),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        spacing: 14,
+    return Container(
+      clipBehavior: Clip.antiAlias,
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(24),
+        gradient: LinearGradient(
+          begin: AlignmentDirectional.topStart,
+          end: AlignmentDirectional.bottomEnd,
+          colors: [t.card, Color.lerp(t.card, toneColor, 0.05)!],
+        ),
+        border: Border.all(color: toneColor.withValues(alpha: 0.35)),
+        boxShadow: [
+          BoxShadow(
+            color: toneColor.withValues(alpha: 0.12),
+            blurRadius: 22,
+            spreadRadius: -4,
+            offset: const Offset(0, 10),
+          ),
+        ],
+      ),
+      child: Stack(
         children: [
-          Row(
-            spacing: 14,
-            children: [
-              LavelleIconBadge(
-                icon: orderStatusIcon(s),
-                size: 52,
-                filled: false,
-                color: toneColor,
+          PositionedDirectional(
+            top: -26,
+            end: -18,
+            child: Container(
+              width: 96,
+              height: 96,
+              decoration: BoxDecoration(
+                shape: BoxShape.circle,
+                color: toneColor.withValues(alpha: 0.07),
               ),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  spacing: 4,
+            ),
+          ),
+          Padding(
+            padding: const EdgeInsets.all(16),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              spacing: 16,
+              children: [
+                Row(
+                  spacing: 14,
                   children: [
-                    MainText(
-                      orderStatusLabel(context, s),
-                      fontSize: 17,
-                      fontWeight: FontWeight.w800,
-                      color: t.text,
+                    Container(
+                      padding: const EdgeInsets.all(4),
+                      decoration: BoxDecoration(
+                        shape: BoxShape.circle,
+                        color: toneColor.withValues(alpha: 0.14),
+                      ),
+                      child: Container(
+                        width: 48,
+                        height: 48,
+                        decoration: BoxDecoration(
+                          shape: BoxShape.circle,
+                          gradient: LinearGradient(
+                            begin: Alignment.topLeft,
+                            end: Alignment.bottomRight,
+                            colors: [
+                              toneColor,
+                              Color.lerp(toneColor, Colors.black, 0.18)!,
+                            ],
+                          ),
+                          boxShadow: [
+                            BoxShadow(
+                              color: toneColor.withValues(alpha: 0.30),
+                              blurRadius: 10,
+                              offset: const Offset(0, 4),
+                            ),
+                          ],
+                        ),
+                        child: Icon(
+                          orderStatusIcon(s),
+                          size: 24,
+                          color: Colors.white,
+                        ),
+                      ),
                     ),
-                    MainText(
-                      DateFormat.yMMMd(
-                        locale,
-                      ).add_jm().format(summary.createdAt),
-                      fontSize: 12.5,
-                      color: t.subText,
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        spacing: 4,
+                        children: [
+                          MainText(
+                            orderStatusLabel(context, s),
+                            fontSize: 17,
+                            fontWeight: FontWeight.w900,
+                            color: t.text,
+                          ),
+                          Row(
+                            spacing: 5,
+                            children: [
+                              Icon(
+                                Icons.schedule_rounded,
+                                size: 13.5,
+                                color: t.subText,
+                              ),
+                              Expanded(
+                                child: MainText(
+                                  DateFormat.yMMMd(
+                                    locale,
+                                  ).add_jm().format(summary.createdAt),
+                                  fontSize: 12.5,
+                                  color: t.subText,
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
+                                ),
+                              ),
+                            ],
+                          ),
+                        ],
+                      ),
                     ),
                   ],
                 ),
-              ),
-            ],
-          ),
-          if (isActive)
-            Container(
-              height: 6,
-              clipBehavior: Clip.antiAlias,
-              decoration: BoxDecoration(
-                color: t.accent.withValues(alpha: 0.12),
-                borderRadius: BorderRadius.circular(6),
-              ),
-              child: Align(
-                alignment: AlignmentDirectional.centerStart,
-                child: FractionallySizedBox(
-                  widthFactor: orderProgress(s).clamp(0.04, 1.0),
-                  child: const DecoratedBox(
+                if (isActive)
+                  _OrderJourneyBar(
+                    progress: orderProgress(s),
+                    color: toneColor,
+                  ),
+                if (s == OrderStatus.cancelled)
+                  Container(
+                    padding: const EdgeInsets.all(11),
                     decoration: BoxDecoration(
-                      gradient: LavelleGradients.primary,
+                      color: MyColors.error.withValues(alpha: 0.07),
+                      borderRadius: BorderRadius.circular(14),
+                      border: Border.all(
+                        color: MyColors.error.withValues(alpha: 0.22),
+                      ),
+                    ),
+                    child: MainText(
+                      details?.cancelReason ?? l10n.order_cancelled_info,
+                      fontSize: 13,
+                      color: t.text,
                     ),
                   ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _OrderJourneyBar extends StatelessWidget {
+  final double progress;
+  final Color color;
+
+  const _OrderJourneyBar({required this.progress, required this.color});
+
+  static const _icons = [
+    Icons.receipt_long_rounded,
+    Icons.local_shipping_outlined,
+    Icons.local_laundry_service_outlined,
+    Icons.where_to_vote_outlined,
+  ];
+
+  @override
+  Widget build(BuildContext context) {
+    final activeStep = (progress * (_icons.length - 1)).round().clamp(
+      0,
+      _icons.length - 1,
+    );
+
+    return Row(
+      children: [
+        for (var i = 0; i < _icons.length; i++) ...[
+          Container(
+            width: i == activeStep ? 30 : 26,
+            height: i == activeStep ? 30 : 26,
+            decoration: BoxDecoration(
+              shape: BoxShape.circle,
+              color: (i <= activeStep) ? color : color.withValues(alpha: 0.12),
+              boxShadow: i == activeStep
+                  ? [
+                      BoxShadow(
+                        color: color.withValues(alpha: 0.35),
+                        blurRadius: 8,
+                        spreadRadius: 1,
+                      ),
+                    ]
+                  : null,
+            ),
+            child: Icon(
+              i < activeStep ? Icons.check_rounded : _icons[i],
+              size: i == activeStep ? 15 : 13,
+              color: (i <= activeStep)
+                  ? Colors.white
+                  : color.withValues(alpha: 0.55),
+            ),
+          ),
+          if (i < _icons.length - 1)
+            Expanded(
+              child: Container(
+                height: 3,
+                margin: const EdgeInsets.symmetric(horizontal: 4),
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(3),
+                  color: i < activeStep
+                      ? color
+                      : color.withValues(alpha: 0.16),
                 ),
               ),
             ),
-          if (s == OrderStatus.cancelled)
-            MainText(
-              details?.cancelReason ?? l10n.order_cancelled_info,
-              fontSize: 13,
-              color: t.subText,
-            ),
         ],
-      ),
+      ],
     );
   }
 }
@@ -286,7 +453,7 @@ class _DetailsContent extends StatelessWidget {
         if (details.driver != null && isActive)
           _DriverCard(driver: details.driver!),
         LavelleSectionHeader(title: l10n.order_items_title),
-        OrderLineGroups(lines: details.lines),
+        OrderItemsSection(lines: details.lines),
         OrderTotals(
           subtotal: details.subtotal,
           discount: details.discount,
@@ -302,14 +469,39 @@ class _DetailsContent extends StatelessWidget {
         _InfoCard(summary: s),
         if (showCancel)
           Center(
-            child: TextButton(
+            child: InkWell(
+              borderRadius: BorderRadius.circular(20),
               // TODO(خطوة 13): افتح نافذة تأكيد الإلغاء
-              onPressed: () => _comingSoon(context, 'Step 13 · Cancel order'),
-              child: MainText(
-                l10n.cancel_order,
-                fontSize: 14,
-                fontWeight: FontWeight.w800,
-                color: Theme.of(context).colorScheme.error,
+              onTap: () => _comingSoon(context, 'Step 13 · Cancel order'),
+              child: Container(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 18,
+                  vertical: 10,
+                ),
+                decoration: BoxDecoration(
+                  color: MyColors.error.withValues(alpha: 0.06),
+                  borderRadius: BorderRadius.circular(20),
+                  border: Border.all(
+                    color: MyColors.error.withValues(alpha: 0.25),
+                  ),
+                ),
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  spacing: 6,
+                  children: [
+                    const Icon(
+                      Icons.cancel_outlined,
+                      size: 16,
+                      color: MyColors.error,
+                    ),
+                    MainText(
+                      l10n.cancel_order,
+                      fontSize: 13.5,
+                      fontWeight: FontWeight.w800,
+                      color: MyColors.error,
+                    ),
+                  ],
+                ),
               ),
             ),
           ),
@@ -331,25 +523,35 @@ class _LaundryRow extends StatelessWidget {
         : summary.laundryName.trim().substring(0, 1);
 
     return LavelleCard(
-      padding: const EdgeInsets.all(12),
+      padding: const EdgeInsets.all(13),
       // دخول لتفاصيل المغسلة (مثلاً لإعادة الطلب منها)
       onTap: () => openLaundryDetails(context, id: summary.laundryId),
       child: Row(
         spacing: 12,
         children: [
           Container(
-            width: 46,
-            height: 46,
-            alignment: Alignment.center,
+            padding: const EdgeInsets.all(2.5),
             decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(14),
-              gradient: LavelleGradients.primary,
+              shape: BoxShape.circle,
+              border: Border.all(
+                color: t.accent.withValues(alpha: 0.25),
+                width: 1.5,
+              ),
             ),
-            child: MainText(
-              initial.toUpperCase(),
-              fontSize: 19,
-              fontWeight: FontWeight.w800,
-              color: Colors.white,
+            child: Container(
+              width: 44,
+              height: 44,
+              alignment: Alignment.center,
+              decoration: const BoxDecoration(
+                shape: BoxShape.circle,
+                gradient: LavelleGradients.primary,
+              ),
+              child: MainText(
+                initial.toUpperCase(),
+                fontSize: 19,
+                fontWeight: FontWeight.w800,
+                color: Colors.white,
+              ),
             ),
           ),
           Expanded(
@@ -360,7 +562,19 @@ class _LaundryRow extends StatelessWidget {
               color: t.text,
             ),
           ),
-          Icon(Icons.chevron_right_rounded, color: t.subText),
+          Container(
+            width: 30,
+            height: 30,
+            decoration: BoxDecoration(
+              color: t.accent.withValues(alpha: 0.10),
+              shape: BoxShape.circle,
+            ),
+            child: Icon(
+              Icons.arrow_forward_rounded,
+              size: 15,
+              color: t.accent,
+            ),
+          ),
         ],
       ),
     );
@@ -474,23 +688,30 @@ class _AddressCard extends StatelessWidget {
             ],
           ),
           if (phone != null)
-            Row(
-              spacing: 8,
-              children: [
-                Icon(Icons.phone_outlined, size: 18, color: t.subText),
-                MainText(
-                  '${l10n.contact_phone}: ',
-                  fontSize: 12.5,
-                  color: t.subText,
-                ),
-                MainText(
-                  phone!,
-                  fontSize: 13,
-                  fontWeight: FontWeight.w700,
-                  color: t.text,
-                  textDirection: TextDirection.ltr,
-                ),
-              ],
+            Container(
+              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
+              decoration: BoxDecoration(
+                color: t.accent.withValues(alpha: 0.05),
+                borderRadius: BorderRadius.circular(12),
+              ),
+              child: Row(
+                spacing: 8,
+                children: [
+                  Icon(Icons.phone_outlined, size: 17, color: t.accent),
+                  MainText(
+                    '${l10n.contact_phone}: ',
+                    fontSize: 12.5,
+                    color: t.subText,
+                  ),
+                  MainText(
+                    phone!,
+                    fontSize: 13,
+                    fontWeight: FontWeight.w700,
+                    color: t.text,
+                    textDirection: TextDirection.ltr,
+                  ),
+                ],
+              ),
             ),
         ],
       ),
@@ -518,32 +739,40 @@ class _InfoCard extends StatelessWidget {
 
     return LavelleCard(
       child: Column(
-        spacing: 12,
+        spacing: 10,
         children: [
           row(
             l10n.order_number,
             InkWell(
-              borderRadius: BorderRadius.circular(8),
+              borderRadius: BorderRadius.circular(10),
               onTap: () async {
                 final messenger = ScaffoldMessenger.of(context);
                 final text = l10n.copied;
                 await Clipboard.setData(ClipboardData(text: summary.reference));
                 messenger.showSnackBar(SnackBar(content: Text(text)));
               },
-              child: Row(
-                spacing: 6,
-                children: [
-                  MainText(
-                    '#${summary.reference}',
-                    fontSize: 13.5,
-                    fontWeight: FontWeight.w800,
-                    color: t.text,
-                  ),
-                  Icon(Icons.copy_rounded, size: 16, color: t.accent),
-                ],
+              child: Container(
+                padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 4),
+                decoration: BoxDecoration(
+                  color: t.accent.withValues(alpha: 0.08),
+                  borderRadius: BorderRadius.circular(10),
+                ),
+                child: Row(
+                  spacing: 6,
+                  children: [
+                    MainText(
+                      '#${summary.reference}',
+                      fontSize: 13,
+                      fontWeight: FontWeight.w800,
+                      color: t.accent,
+                    ),
+                    Icon(Icons.copy_rounded, size: 14, color: t.accent),
+                  ],
+                ),
               ),
             ),
           ),
+          Divider(height: 1, color: t.border.withValues(alpha: 0.5)),
           row(
             l10n.order_date,
             MainText(
@@ -553,6 +782,7 @@ class _InfoCard extends StatelessWidget {
               color: t.text,
             ),
           ),
+          Divider(height: 1, color: t.border.withValues(alpha: 0.5)),
           row(
             l10n.order_kind_title,
             Wrap(
