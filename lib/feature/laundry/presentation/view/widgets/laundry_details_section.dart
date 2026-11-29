@@ -1,3 +1,4 @@
+import 'dart:ui' show ImageFilter;
 import 'package:intl/intl.dart';
 import '../../../../../shared/widgets/shared_widgets.dart';
 import '../../../data/module/laundry_model.dart';
@@ -238,6 +239,20 @@ class _HoursSectionState extends State<HoursSection> {
   // ترتيب الأسبوع المصري: السبت أولاً
   static const _order = [6, 7, 1, 2, 3, 4, 5];
 
+  Color _statusAccent(BuildContext context) {
+    final t = LavelleTheme.of(context);
+    switch (widget.status) {
+      case LaundryStatus.open:
+        return const Color(0xFF0D9488);
+      case LaundryStatus.closed:
+        return const Color(0xFFDC2626);
+      case LaundryStatus.unavailable:
+        return const Color(0xFFD97706);
+      case LaundryStatus.unknown:
+        return t.accent;
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
@@ -255,6 +270,8 @@ class _HoursSectionState extends State<HoursSection> {
     final locale = Localizations.localeOf(context).toString();
     String dayName(int d) =>
         DateFormat.EEEE(locale).format(DateTime(2024, 1, d));
+    String shortDay(int d) =>
+        DateFormat.E(locale).format(DateTime(2024, 1, d));
     String time(TimeOfDay x) =>
         MaterialLocalizations.of(context).formatTimeOfDay(x);
     String range(WorkingDay d) =>
@@ -269,90 +286,362 @@ class _HoursSectionState extends State<HoursSection> {
 
     final todayEntry = dayOf(today);
     final statusChip = laundryStatusChip(context, widget.status);
+    final accent = _statusAccent(context);
+    final cardRadius = BorderRadius.circular(26);
 
-    return LavelleCard(
-      padding: EdgeInsets.zero,
-      onTap: () => setState(() => _expanded = !_expanded),
-      child: Column(
-        children: [
-          Padding(
-            padding: const EdgeInsets.all(14),
-            child: Row(
-              spacing: 12,
+    return Container(
+      decoration: BoxDecoration(
+        borderRadius: cardRadius,
+        boxShadow: [
+          BoxShadow(
+            color: accent.withValues(alpha: 0.14),
+            blurRadius: 18,
+            spreadRadius: -4,
+            offset: const Offset(0, 8),
+          ),
+        ],
+      ),
+      child: ClipRRect(
+        borderRadius: cardRadius,
+        child: Material(
+          color: Colors.transparent,
+          child: InkWell(
+            onTap: () => setState(() => _expanded = !_expanded),
+            borderRadius: cardRadius,
+            child: Stack(
               children: [
-                const LavelleIconBadge(
-                  icon: Icons.schedule_rounded,
-                  size: 40,
-                  filled: false,
-                ),
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    spacing: 3,
-                    children: [
-                      MainText(l10n.today, fontSize: 12, color: t.subText),
-                      MainText(
-                        todayEntry == null ? '—' : range(todayEntry),
-                        fontSize: 14.5,
-                        fontWeight: FontWeight.w800,
-                        color: t.text,
+                // هالة لونية خلف الزجاج حسب حالة الفتح
+                Positioned.fill(
+                  child: DecoratedBox(
+                    decoration: BoxDecoration(
+                      gradient: LinearGradient(
+                        begin: AlignmentDirectional.topStart,
+                        end: AlignmentDirectional.bottomEnd,
+                        colors: [
+                          accent.withValues(alpha: 0.14),
+                          t.accent.withValues(alpha: 0.05),
+                          accent.withValues(alpha: 0.08),
+                        ],
                       ),
-                    ],
+                    ),
                   ),
                 ),
-                ?statusChip,
-                Icon(
-                  _expanded
-                      ? Icons.keyboard_arrow_up_rounded
-                      : Icons.keyboard_arrow_down_rounded,
-                  color: t.subText,
+                PositionedDirectional(
+                  top: -26,
+                  end: -18,
+                  child: Container(
+                    width: 100,
+                    height: 100,
+                    decoration: BoxDecoration(
+                      shape: BoxShape.circle,
+                      color: accent.withValues(alpha: 0.18),
+                    ),
+                  ),
                 ),
-              ],
-            ),
-          ),
-          AnimatedSize(
-            duration: const Duration(milliseconds: 250),
-            curve: Curves.easeOutCubic,
-            alignment: Alignment.topCenter,
-            child: _expanded
-                ? Padding(
-                    padding: const EdgeInsets.fromLTRB(14, 0, 14, 12),
+
+                BackdropFilter(
+                  filter: ImageFilter.blur(sigmaX: 14, sigmaY: 14),
+                  child: Container(
+                    padding: const EdgeInsets.all(14),
+                    decoration: BoxDecoration(
+                      borderRadius: cardRadius,
+                      gradient: LinearGradient(
+                        begin: AlignmentDirectional.topStart,
+                        end: AlignmentDirectional.bottomEnd,
+                        colors: [
+                          Colors.white.withValues(alpha: 0.74),
+                          t.card.withValues(alpha: 0.54),
+                        ],
+                      ),
+                      border: Border.all(
+                        color: Colors.white.withValues(alpha: 0.84),
+                        width: 1.3,
+                      ),
+                    ),
                     child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
                       children: [
-                        Divider(height: 1, color: t.border),
-                        for (final d in _order)
-                          if (dayOf(d) != null)
-                            Padding(
-                              padding: const EdgeInsets.symmetric(vertical: 8),
-                              child: Row(
+                        // 1. الصف الرئيسي: ميدالية الساعة + مواعيد اليوم + الحالة + زر التوسيع
+                        Row(
+                          spacing: 12,
+                          children: [
+                            Container(
+                              width: 44,
+                              height: 44,
+                              decoration: BoxDecoration(
+                                shape: BoxShape.circle,
+                                gradient: LinearGradient(
+                                  begin: Alignment.topLeft,
+                                  end: Alignment.bottomRight,
+                                  colors: [
+                                    accent,
+                                    Color.lerp(accent, Colors.black, 0.16)!,
+                                  ],
+                                ),
+                                boxShadow: [
+                                  BoxShadow(
+                                    color: accent.withValues(alpha: 0.30),
+                                    blurRadius: 10,
+                                    offset: const Offset(0, 4),
+                                  ),
+                                ],
+                              ),
+                              child: const Icon(
+                                Icons.schedule_rounded,
+                                size: 22,
+                                color: Colors.white,
+                              ),
+                            ),
+                            Expanded(
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                spacing: 3,
                                 children: [
-                                  Expanded(
-                                    child: MainText(
-                                      dayName(d),
-                                      fontSize: 13.5,
-                                      fontWeight: d == today
-                                          ? FontWeight.w800
-                                          : FontWeight.w500,
-                                      color: d == today ? t.accent : t.text,
-                                    ),
+                                  Row(
+                                    spacing: 6,
+                                    children: [
+                                      Container(
+                                        padding: const EdgeInsets.symmetric(
+                                          horizontal: 7,
+                                          vertical: 2,
+                                        ),
+                                        decoration: BoxDecoration(
+                                          color: accent.withValues(alpha: 0.14),
+                                          borderRadius: BorderRadius.circular(
+                                            8,
+                                          ),
+                                        ),
+                                        child: MainText(
+                                          l10n.today,
+                                          fontSize: 10.5,
+                                          fontWeight: FontWeight.w800,
+                                          color: accent,
+                                        ),
+                                      ),
+                                      Flexible(
+                                        child: MainText(
+                                          dayName(today),
+                                          fontSize: 12,
+                                          fontWeight: FontWeight.w600,
+                                          color: t.subText,
+                                          maxLines: 1,
+                                          overflow: TextOverflow.ellipsis,
+                                        ),
+                                      ),
+                                    ],
                                   ),
                                   MainText(
-                                    range(dayOf(d)!),
-                                    fontSize: 13.5,
-                                    fontWeight: d == today
-                                        ? FontWeight.w800
-                                        : FontWeight.w500,
-                                    color: dayOf(d)!.isClosed
-                                        ? MyColors.error
-                                        : (d == today ? t.accent : t.subText),
+                                    todayEntry == null
+                                        ? '—'
+                                        : range(todayEntry),
+                                    fontSize: 15,
+                                    fontWeight: FontWeight.w900,
+                                    color: t.text,
                                   ),
                                 ],
                               ),
                             ),
+                            ?statusChip,
+                            Container(
+                              width: 30,
+                              height: 30,
+                              decoration: BoxDecoration(
+                                shape: BoxShape.circle,
+                                color: Colors.white.withValues(alpha: 0.78),
+                                border: Border.all(
+                                  color: accent.withValues(alpha: 0.22),
+                                ),
+                              ),
+                              child: AnimatedRotation(
+                                turns: _expanded ? 0.5 : 0,
+                                duration: const Duration(milliseconds: 220),
+                                child: Icon(
+                                  Icons.keyboard_arrow_down_rounded,
+                                  size: 20,
+                                  color: accent,
+                                ),
+                              ),
+                            ),
+                          ],
+                        ),
+
+                        const SizedBox(height: 12),
+
+                        // 2. شريط أيام الأسبوع السبعة المصغّر
+                        Row(
+                          spacing: 5,
+                          children: [
+                            for (final d in _order)
+                              if (dayOf(d) != null)
+                                Expanded(
+                                  child: _WeekDayDotPill(
+                                    label: shortDay(d),
+                                    isToday: d == today,
+                                    isClosed: dayOf(d)!.isClosed,
+                                    accent: accent,
+                                  ),
+                                ),
+                          ],
+                        ),
+
+                        // 3. الجدول الكامل للأسبوع عند التوسيع
+                        AnimatedSize(
+                          duration: const Duration(milliseconds: 260),
+                          curve: Curves.easeOutCubic,
+                          alignment: Alignment.topCenter,
+                          child: _expanded
+                              ? Padding(
+                                  padding: const EdgeInsets.only(top: 12),
+                                  child: Column(
+                                    spacing: 6,
+                                    children: [
+                                      for (final d in _order)
+                                        if (dayOf(d) != null)
+                                          Container(
+                                            padding: const EdgeInsets.symmetric(
+                                              horizontal: 11,
+                                              vertical: 8,
+                                            ),
+                                            decoration: BoxDecoration(
+                                              color: d == today
+                                                  ? accent.withValues(
+                                                      alpha: 0.13,
+                                                    )
+                                                  : Colors.white.withValues(
+                                                      alpha: 0.55,
+                                                    ),
+                                              borderRadius:
+                                                  BorderRadius.circular(13),
+                                              border: Border.all(
+                                                color: d == today
+                                                    ? accent.withValues(
+                                                        alpha: 0.30,
+                                                      )
+                                                    : Colors.white.withValues(
+                                                        alpha: 0.75,
+                                                      ),
+                                              ),
+                                            ),
+                                            child: Row(
+                                              children: [
+                                                Container(
+                                                  width: 7,
+                                                  height: 7,
+                                                  decoration: BoxDecoration(
+                                                    shape: BoxShape.circle,
+                                                    color: dayOf(d)!.isClosed
+                                                        ? MyColors.error
+                                                        : (d == today
+                                                              ? accent
+                                                              : accent
+                                                                    .withValues(
+                                                                      alpha:
+                                                                          0.45,
+                                                                    )),
+                                                  ),
+                                                ),
+                                                const SizedBox(width: 8),
+                                                Expanded(
+                                                  child: MainText(
+                                                    dayName(d),
+                                                    fontSize: 13,
+                                                    fontWeight: d == today
+                                                        ? FontWeight.w800
+                                                        : FontWeight.w600,
+                                                    color: d == today
+                                                        ? accent
+                                                        : t.text,
+                                                  ),
+                                                ),
+                                                MainText(
+                                                  range(dayOf(d)!),
+                                                  fontSize: 12.5,
+                                                  fontWeight: d == today
+                                                      ? FontWeight.w800
+                                                      : FontWeight.w600,
+                                                  color: dayOf(d)!.isClosed
+                                                      ? MyColors.error
+                                                      : (d == today
+                                                            ? accent
+                                                            : t.subText),
+                                                ),
+                                              ],
+                                            ),
+                                          ),
+                                    ],
+                                  ),
+                                )
+                              : const SizedBox(width: double.infinity),
+                        ),
                       ],
                     ),
-                  )
-                : const SizedBox(width: double.infinity),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _WeekDayDotPill extends StatelessWidget {
+  final String label;
+  final bool isToday;
+  final bool isClosed;
+  final Color accent;
+
+  const _WeekDayDotPill({
+    required this.label,
+    required this.isToday,
+    required this.isClosed,
+    required this.accent,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final t = LavelleTheme.of(context);
+    final dotColor = isClosed
+        ? MyColors.error
+        : (isToday ? Colors.white : accent);
+
+    return Container(
+      padding: const EdgeInsets.symmetric(vertical: 6, horizontal: 2),
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(14),
+        gradient: isToday
+            ? LinearGradient(
+                begin: Alignment.topCenter,
+                end: Alignment.bottomCenter,
+                colors: [accent, Color.lerp(accent, Colors.black, 0.16)!],
+              )
+            : null,
+        color: isToday ? null : Colors.white.withValues(alpha: 0.62),
+        border: Border.all(
+          color: isToday ? accent : Colors.white.withValues(alpha: 0.80),
+        ),
+      ),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        spacing: 4,
+        children: [
+          FittedBox(
+            fit: BoxFit.scaleDown,
+            child: MainText(
+              label,
+              fontSize: 10,
+              fontWeight: isToday ? FontWeight.w800 : FontWeight.w700,
+              color: isToday ? Colors.white : t.subText,
+            ),
+          ),
+          Container(
+            width: 5,
+            height: 5,
+            decoration: BoxDecoration(
+              shape: BoxShape.circle,
+              color: dotColor,
+            ),
           ),
         ],
       ),

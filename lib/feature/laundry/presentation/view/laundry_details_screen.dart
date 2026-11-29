@@ -8,6 +8,7 @@ import '../cubits/laundry_details/laundry_details_cubit.dart';
 import 'widgets/external_map.dart';
 import 'widgets/laundry_details_section.dart';
 import 'widgets/laundry_header_card.dart';
+import 'widgets/laundry_offers_section.dart';
 import 'widgets/laundry_services_catalog.dart';
 
 Future<void> openLaundryDetails(
@@ -216,7 +217,7 @@ class _DetailsBody extends StatelessWidget {
             if (d.offers.isNotEmpty)
               DetailsSection(
                 title: l10n.offers_title,
-                child: OffersSection(
+                child: LaundryOffersSection(
                   offers: d.offers,
                   // TODO(خطوة 18): تفاصيل خطة الاشتراك
                   onOfferTap: (_) =>
@@ -260,7 +261,7 @@ class _StartOrderBar extends StatelessWidget {
       child: SafeArea(
         top: false,
         child: Padding(
-          padding: const EdgeInsets.fromLTRB(16, 12, 16, 12),
+          padding: const EdgeInsets.fromLTRB(16, 12, 16, 0),
           child: Row(
             spacing: 14,
             children: [

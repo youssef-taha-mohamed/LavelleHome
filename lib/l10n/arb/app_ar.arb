@@ -566,5 +566,11 @@
   "copied": "تم النسخ",
   "order_date": "تاريخ الطلب",
   "track_order": "تتبع الطلب",
-  "rate_laundry": "تقييم المغسلة"
+  "rate_laundry": "تقييم المغسلة",
+  "order_mode_quick": "طلب سريع",
+  "order_mode_detailed": "تفصيل القطع",
+  "quick_order_hint": "اختر الخدمات التي تحتاجها وأرسل طلبك مباشرة للمغسلة",
+  "send_request": "إرسال الطلب",
+  "request_sent_success": "تم إرسال طلبك للمغسلة بنجاح",
+  "order_notes_hint": "أضف ملاحظات للمغسلة (اختياري)"
 }
