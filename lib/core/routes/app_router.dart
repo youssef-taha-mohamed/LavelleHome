@@ -22,14 +22,10 @@ import '../../feature/laundry/presentation/view/laundry_screen.dart';
 import '../../feature/notifications/domain/entities/parameter/notification_details_arg.dart';
 import '../../feature/notifications/presentation/mobile/notification_details.dart';
 import '../../feature/setting/presentation/cubit/setting_cubit.dart';
-import '../../feature/cart/presentation/view/payment/payment_method_screen.dart';
-import '../../feature/cart/presentation/view/summary/cart_summary_screen.dart';
 import '../../feature/country/presentation/view/countries_screen.dart';
 import '../../feature/contact_us/presentation/view/contact_us_screen.dart';
 import '../../feature/setting/presentation/view/faqs_screen.dart';
 import '../../feature/setting/presentation/view/privacy_police.dart';
-import '../../feature/cart/domain/entities/parameter/subscription_parameter.dart';
-import '../../feature/cart/presentation/view/payment_view.dart';
 import '../../shared/screens/mobile/closed_app/closed_app_screen.dart';
 import '../../feature/auth/presentation/change_password/view/change_password.dart';
 import '../../feature/shop/presentation/view/shop_view.dart';
@@ -178,14 +174,14 @@ abstract final class AppRouter {
             ),
           ),
         );
-      case CartSummaryScreen.routeName:
-        return guardArgs<num>((cartId) => CartSummaryScreen(cartId: cartId));
+      // case CartSummaryScreen.routeName:
+      //   return guardArgs<num>((cartId) => CartSummaryScreen(cartId: cartId));
       case BottomNavBar.routeName:
         return buildRoute(builder: (context) => const BottomNavBar());
-      case PaymentMethodScreen.routeName:
-        return guardArgs<PaymentMethodScreenArgs>(
-          (args) => PaymentMethodScreen(paymentArgs: args),
-        );
+      // case PaymentMethodScreen.routeName:
+      //   return guardArgs<PaymentMethodScreenArgs>(
+      //     (args) => PaymentMethodScreen(paymentArgs: args),
+      //   );
       // case CancelSession.routeName:
       //   return guardArgs<CancelSessionArgument>(
       //     (arg) => BlocProvider(
@@ -251,10 +247,10 @@ abstract final class AppRouter {
       //   return guardArgs<MyCoursesDetailsScreenParameter>(
       //     (p) => CoursesDetailsScreen(parameter: p),
       //   );
-      case PaymentWebViewScreen.routeName:
-        return guardArgs<SubscriptionParameter>(
-          (arg) => PaymentWebViewScreen(paymentData: arg),
-        );
+      // case PaymentWebViewScreen.routeName:
+      //   return guardArgs<SubscriptionParameter>(
+      //     (arg) => PaymentWebViewScreen(paymentData: arg),
+      //   );
       // case EditProfileScreen.routeName:
       //   return buildRoute(builder: (context) => const EditProfileScreen());
 

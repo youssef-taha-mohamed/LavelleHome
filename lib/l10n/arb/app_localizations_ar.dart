@@ -1852,4 +1852,112 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get cancel => 'إلغاء';
+
+  @override
+  String get guest_orders_message => 'سجّل الدخول لمتابعة طلباتك';
+
+  @override
+  String get orders_tab_active => 'نشطة';
+
+  @override
+  String get orders_tab_completed => 'مكتملة';
+
+  @override
+  String get orders_tab_cancelled => 'ملغية';
+
+  @override
+  String get orders_empty_active_title => 'لا توجد طلبات نشطة';
+
+  @override
+  String get orders_empty_active_message => 'ابدأ طلباً جديداً وسنصل إليك';
+
+  @override
+  String get orders_empty_completed_title => 'لا توجد طلبات مكتملة بعد';
+
+  @override
+  String get orders_empty_cancelled_title => 'لا توجد طلبات ملغية';
+
+  @override
+  String get start_new_order => 'ابدأ طلباً جديداً';
+
+  @override
+  String get confirm_delivery => 'تأكيد الاستلام';
+
+  @override
+  String get confirm_delivery_prompt => 'وصلك طلبك؟ أكّد الاستلام';
+
+  @override
+  String get order_status_submitted => 'تم إرسال الطلب';
+
+  @override
+  String get order_status_waiting_driver => 'بانتظار المندوب';
+
+  @override
+  String get order_status_driver_assigned => 'تم تعيين المندوب';
+
+  @override
+  String get order_status_driver_arriving => 'المندوب في الطريق إليك';
+
+  @override
+  String get order_status_received => 'استلمت المغسلة الطلب';
+
+  @override
+  String get order_status_processing => 'قيد التنفيذ';
+
+  @override
+  String get order_status_ready => 'الطلب جاهز';
+
+  @override
+  String get order_status_preparing_return => 'يجري تجهيز التسليم';
+
+  @override
+  String get order_status_driver_returning => 'المندوب في الطريق بالطلب';
+
+  @override
+  String get order_status_delivered => 'تم التسليم، بانتظار تأكيدك';
+
+  @override
+  String get order_status_completed => 'مكتمل';
+
+  @override
+  String get order_status_cancelled => 'ملغي';
+
+  @override
+  String get order_details => 'تفاصيل الطلب';
+
+  @override
+  String get order_cancelled_info => 'تم إلغاء هذا الطلب';
+
+  @override
+  String get order_items_title => 'عناصر الطلب';
+
+  @override
+  String get cancel_order => 'إلغاء الطلب';
+
+  @override
+  String get cannot_make_call => 'تعذر إجراء المكالمة';
+
+  @override
+  String get delivery_worker => 'مندوب التوصيل';
+
+  @override
+  String get call_driver => 'الاتصال بالمندوب';
+
+  @override
+  String get contact_phone => 'رقم التواصل';
+
+  @override
+  String get order_number => 'رقم الطلب';
+
+  @override
+  String get copied => 'تم النسخ';
+
+  @override
+  String get order_date => 'تاريخ الطلب';
+
+  @override
+  String get track_order => 'تتبع الطلب';
+
+  @override
+  String get rate_laundry => 'تقييم المغسلة';
 }

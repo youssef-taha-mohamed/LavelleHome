@@ -17,7 +17,6 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:provider/provider.dart';
 import 'core/di/dependency_injector.dart';
 import 'feature/botttom_nav_bar/provider/nav_bar.dart';
-import 'feature/cart/presentation/provider/provider.dart';
 import 'feature/order/presentation/cubit/order_draft_cubit.dart';
 import 'firebase_options.dart';
 import 'core/db/kv_db/hive.dart';
@@ -174,7 +173,6 @@ void _initAppProvidersAndServices() {
   AuthenticationProvider.injectDelegate(
     delegate: DependencyInjector.authenticationDelegateWithRxdart,
   );
-  CartProvider.init(repository: DependencyInjector.cartRepo);
   Bloc.observer = BlocObserverImp();
   DeepLinkService.init();
 }
@@ -207,7 +205,6 @@ Future<void> main() async {
             // يُوفَّر مرة واحدة على مستوى التطبيق (فوق MaterialApp) ليراه الـ Shell والـ Checkout والخريطة.
             BlocProvider(create: (context) => DependencyInjector.locationCubit),
             BlocProvider(create: (_) => OrderDraftCubit()),
-            ChangeNotifierProvider(create: (context) => CartProvider.instance),
             ChangeNotifierProvider(
               create: (_) => NavigationProvider.instance,
             ),

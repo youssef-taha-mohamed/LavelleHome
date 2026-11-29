@@ -3615,6 +3615,222 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Cancel'**
   String get cancel;
+
+  /// No description provided for @guest_orders_message.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in to track your orders'**
+  String get guest_orders_message;
+
+  /// No description provided for @orders_tab_active.
+  ///
+  /// In en, this message translates to:
+  /// **'Active'**
+  String get orders_tab_active;
+
+  /// No description provided for @orders_tab_completed.
+  ///
+  /// In en, this message translates to:
+  /// **'Completed'**
+  String get orders_tab_completed;
+
+  /// No description provided for @orders_tab_cancelled.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancelled'**
+  String get orders_tab_cancelled;
+
+  /// No description provided for @orders_empty_active_title.
+  ///
+  /// In en, this message translates to:
+  /// **'No active orders'**
+  String get orders_empty_active_title;
+
+  /// No description provided for @orders_empty_active_message.
+  ///
+  /// In en, this message translates to:
+  /// **'Start a new order and we\'ll come to you'**
+  String get orders_empty_active_message;
+
+  /// No description provided for @orders_empty_completed_title.
+  ///
+  /// In en, this message translates to:
+  /// **'No completed orders yet'**
+  String get orders_empty_completed_title;
+
+  /// No description provided for @orders_empty_cancelled_title.
+  ///
+  /// In en, this message translates to:
+  /// **'No cancelled orders'**
+  String get orders_empty_cancelled_title;
+
+  /// No description provided for @start_new_order.
+  ///
+  /// In en, this message translates to:
+  /// **'Start a new order'**
+  String get start_new_order;
+
+  /// No description provided for @confirm_delivery.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm receipt'**
+  String get confirm_delivery;
+
+  /// No description provided for @confirm_delivery_prompt.
+  ///
+  /// In en, this message translates to:
+  /// **'Did your order arrive? Confirm receipt'**
+  String get confirm_delivery_prompt;
+
+  /// No description provided for @order_status_submitted.
+  ///
+  /// In en, this message translates to:
+  /// **'Order submitted'**
+  String get order_status_submitted;
+
+  /// No description provided for @order_status_waiting_driver.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for a driver'**
+  String get order_status_waiting_driver;
+
+  /// No description provided for @order_status_driver_assigned.
+  ///
+  /// In en, this message translates to:
+  /// **'Driver assigned'**
+  String get order_status_driver_assigned;
+
+  /// No description provided for @order_status_driver_arriving.
+  ///
+  /// In en, this message translates to:
+  /// **'Driver is on the way to you'**
+  String get order_status_driver_arriving;
+
+  /// No description provided for @order_status_received.
+  ///
+  /// In en, this message translates to:
+  /// **'Received by the laundry'**
+  String get order_status_received;
+
+  /// No description provided for @order_status_processing.
+  ///
+  /// In en, this message translates to:
+  /// **'In progress'**
+  String get order_status_processing;
+
+  /// No description provided for @order_status_ready.
+  ///
+  /// In en, this message translates to:
+  /// **'Order ready'**
+  String get order_status_ready;
+
+  /// No description provided for @order_status_preparing_return.
+  ///
+  /// In en, this message translates to:
+  /// **'Preparing for delivery'**
+  String get order_status_preparing_return;
+
+  /// No description provided for @order_status_driver_returning.
+  ///
+  /// In en, this message translates to:
+  /// **'Driver is bringing your order'**
+  String get order_status_driver_returning;
+
+  /// No description provided for @order_status_delivered.
+  ///
+  /// In en, this message translates to:
+  /// **'Delivered, awaiting your confirmation'**
+  String get order_status_delivered;
+
+  /// No description provided for @order_status_completed.
+  ///
+  /// In en, this message translates to:
+  /// **'Completed'**
+  String get order_status_completed;
+
+  /// No description provided for @order_status_cancelled.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancelled'**
+  String get order_status_cancelled;
+
+  /// No description provided for @order_details.
+  ///
+  /// In en, this message translates to:
+  /// **'Order details'**
+  String get order_details;
+
+  /// No description provided for @order_cancelled_info.
+  ///
+  /// In en, this message translates to:
+  /// **'This order has been cancelled'**
+  String get order_cancelled_info;
+
+  /// No description provided for @order_items_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Order items'**
+  String get order_items_title;
+
+  /// No description provided for @cancel_order.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel order'**
+  String get cancel_order;
+
+  /// No description provided for @cannot_make_call.
+  ///
+  /// In en, this message translates to:
+  /// **'Unable to make a call'**
+  String get cannot_make_call;
+
+  /// No description provided for @delivery_worker.
+  ///
+  /// In en, this message translates to:
+  /// **'Delivery driver'**
+  String get delivery_worker;
+
+  /// No description provided for @call_driver.
+  ///
+  /// In en, this message translates to:
+  /// **'Call driver'**
+  String get call_driver;
+
+  /// No description provided for @contact_phone.
+  ///
+  /// In en, this message translates to:
+  /// **'Contact phone'**
+  String get contact_phone;
+
+  /// No description provided for @order_number.
+  ///
+  /// In en, this message translates to:
+  /// **'Order number'**
+  String get order_number;
+
+  /// No description provided for @copied.
+  ///
+  /// In en, this message translates to:
+  /// **'Copied'**
+  String get copied;
+
+  /// No description provided for @order_date.
+  ///
+  /// In en, this message translates to:
+  /// **'Order date'**
+  String get order_date;
+
+  /// No description provided for @track_order.
+  ///
+  /// In en, this message translates to:
+  /// **'Track order'**
+  String get track_order;
+
+  /// No description provided for @rate_laundry.
+  ///
+  /// In en, this message translates to:
+  /// **'Rate laundry'**
+  String get rate_laundry;
 }
 
 class _AppLocalizationsDelegate

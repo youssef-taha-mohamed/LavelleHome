@@ -5,6 +5,7 @@ import '../../core/service/deep_link_service.dart';
 import '../../core/utils/styles_link.dart';
 import '../../shared/widgets/shared_widgets.dart';
 import '../laundry/presentation/view/laundry_screen.dart';
+import '../my_orders/presentation/view/my_orders_screen.dart';
 import 'provider/nav_bar.dart';
 
 class BottomNavBar extends StatefulWidget {
@@ -48,12 +49,7 @@ class _BottomNavBarState extends State<BottomNavBar> {
       case NavTab.home:
         return HomeScreen();
       case NavTab.orders:
-        // TODO(خطوة 11): return const MyOrdersScreen();
-        return _TabPlaceholder(
-          icon: Icons.receipt_long_rounded,
-          title: l10n.nav_my_orders,
-          note: 'Step 11 · My Orders',
-        );
+        return const MyOrdersScreen();
       case NavTab.offers:
         // TODO(خطوة 16): return const OffersScreen();
         return _TabPlaceholder(

@@ -64,19 +64,29 @@ class _HomeSkeleton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Column(
-      spacing: 22,
-      children: [
-        const LavelleSkeleton(width: double.infinity, height: 142, radius: 24),
-        Row(
-          spacing: 10,
-          children: [
-            for (var i = 0; i < 4; i++)
-              const Expanded(child: LavelleSkeleton(height: 86, radius: 20)),
-          ],
-        ),
-        const LavelleSkeletonList(itemCount: 3),
-      ],
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 12),
+      child: Column(
+        spacing: 22,
+        children: [
+          const LavelleSkeleton(width: double.infinity, height: 142, radius: 24),
+          Row(
+            spacing: 10,
+            children: [
+              for (var i = 0; i < 4; i++)
+                const Expanded(child: LavelleSkeleton(height: 108, radius: 32)),
+            ],
+          ),
+          for (var row = 0; row < 2; row++)
+            const Row(
+              spacing: 12,
+              children: [
+                Expanded(child: LavelleSkeleton(height: 210, radius: 20)),
+                Expanded(child: LavelleSkeleton(height: 210, radius: 20)),
+              ],
+            ),
+        ],
+      ),
     );
   }
 }
@@ -89,28 +99,40 @@ class _ServiceCategories extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 12.0),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        spacing: 14,
-        children: [
-          LavelleSectionHeader(title: context.l10n.home_services_title),
-          Row(
-            spacing: 10,
-            children: [
-              for (final type in LaundryServiceType.values)
-                Expanded(
-                  child: _CategoryTile(
-                    type: type,
-                    selected: selected == type,
-                    onTap: () => onSelect(type),
-                  ),
-                ),
-            ],
+    final l10n = context.l10n;
+    final types = LaundryServiceType.values;
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      spacing: 14,
+      children: [
+        Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 12),
+          child: LavelleSectionHeader(
+            title: l10n.home_services_title,
+            actionLabel: selected != null ? l10n.clear_filter : null,
+            onAction: selected != null ? () => onSelect(null) : null,
           ),
-        ],
-      ),
+        ),
+        SizedBox(
+          height: 118,
+          child: ListView.separated(
+            scrollDirection: Axis.horizontal,
+            clipBehavior: Clip.none,
+            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
+            itemCount: types.length,
+            separatorBuilder: (_, _) => const SizedBox(width: 10),
+            itemBuilder: (context, index) {
+              final type = types[index];
+              return _CategoryTile(
+                type: type,
+                selected: selected == type,
+                onTap: () => onSelect(type),
+              );
+            },
+          ),
+        ),
+      ],
     );
   }
 }
@@ -126,56 +148,170 @@ class _CategoryTile extends StatelessWidget {
     required this.onTap,
   });
 
+  Color _serviceColor(Color accent) {
+    switch (type) {
+      case LaundryServiceType.washing:
+        return accent;
+      case LaundryServiceType.ironing:
+        return const Color(0xFFEA580C);
+      case LaundryServiceType.dryCleaning:
+        return const Color(0xFF6366F1);
+      case LaundryServiceType.carpet:
+        return const Color(0xFF0D9488);
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     final t = LavelleTheme.of(context);
-    final radius = BorderRadius.circular(20);
+    final baseColor = _serviceColor(t.accent);
+    const archRadius = BorderRadius.vertical(
+      top: Radius.circular(48),
+      bottom: Radius.circular(22),
+    );
 
-    return InkWell(
-      borderRadius: radius,
-      onTap: onTap,
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        spacing: 8,
-        children: [
-          AnimatedContainer(
-            duration: const Duration(milliseconds: 220),
-            curve: Curves.easeOut,
-            height: 62,
-            width: double.infinity,
+    return AnimatedSlide(
+      offset: selected ? const Offset(0, -0.05) : Offset.zero,
+      duration: const Duration(milliseconds: 260),
+      curve: Curves.easeOutBack,
+      child: Material(
+        color: Colors.transparent,
+        borderRadius: archRadius,
+        child: InkWell(
+          borderRadius: archRadius,
+          onTap: onTap,
+          child: AnimatedContainer(
+            duration: const Duration(milliseconds: 240),
+            curve: Curves.easeOutCubic,
+            width: 96,
+            padding: const EdgeInsets.fromLTRB(8, 8, 8, 10),
             decoration: BoxDecoration(
-              borderRadius: radius,
-              gradient: selected ? LavelleGradients.primary : null,
-              color: selected ? null : t.card,
+              borderRadius: archRadius,
+              gradient: selected
+                  ? LinearGradient(
+                      begin: Alignment.topCenter,
+                      end: Alignment.bottomCenter,
+                      colors: [
+                        baseColor,
+                        Color.lerp(baseColor, Colors.black, 0.18)!,
+                      ],
+                    )
+                  : LinearGradient(
+                      begin: Alignment.topCenter,
+                      end: Alignment.bottomCenter,
+                      colors: [
+                        baseColor.withValues(alpha: 0.09),
+                        t.card,
+                      ],
+                    ),
               border: Border.all(
-                color: selected ? Colors.transparent : t.border,
+                color: selected
+                    ? baseColor
+                    : baseColor.withValues(alpha: 0.22),
+                width: selected ? 1.5 : 1,
               ),
-              boxShadow: selected
-                  ? [
-                      BoxShadow(
-                        color: MyColors.primaryColor.withValues(alpha: 0.32),
-                        blurRadius: 14,
-                        offset: const Offset(0, 6),
+              boxShadow: [
+                if (selected)
+                  BoxShadow(
+                    color: baseColor.withValues(alpha: 0.34),
+                    blurRadius: 16,
+                    offset: const Offset(0, 7),
+                  )
+                else
+                  BoxShadow(
+                    color: t.shadow,
+                    blurRadius: 10,
+                    offset: const Offset(0, 4),
+                  ),
+              ],
+            ),
+            child: Stack(
+              clipBehavior: Clip.none,
+              children: [
+                // فقاعات زخرفية ناعمة في الخلفية
+                PositionedDirectional(
+                  top: 2,
+                  end: 4,
+                  child: Container(
+                    width: 8,
+                    height: 8,
+                    decoration: BoxDecoration(
+                      shape: BoxShape.circle,
+                      color: selected
+                          ? Colors.white.withValues(alpha: 0.28)
+                          : baseColor.withValues(alpha: 0.16),
+                    ),
+                  ),
+                ),
+                PositionedDirectional(
+                  top: 14,
+                  start: 2,
+                  child: Container(
+                    width: 5,
+                    height: 5,
+                    decoration: BoxDecoration(
+                      shape: BoxShape.circle,
+                      color: selected
+                          ? Colors.white.withValues(alpha: 0.22)
+                          : baseColor.withValues(alpha: 0.14),
+                    ),
+                  ),
+                ),
+                Column(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    // ميدالية دائرية عائمة للأيقونة
+                    AnimatedContainer(
+                      duration: const Duration(milliseconds: 240),
+                      width: 50,
+                      height: 50,
+                      decoration: BoxDecoration(
+                        shape: BoxShape.circle,
+                        color: selected
+                            ? Colors.white
+                            : baseColor.withValues(alpha: 0.14),
+                        boxShadow: [
+                          if (selected)
+                            BoxShadow(
+                              color: Colors.black.withValues(alpha: 0.12),
+                              blurRadius: 8,
+                              offset: const Offset(0, 3),
+                            ),
+                        ],
                       ),
-                    ]
-                  : [],
-            ),
-            child: Icon(
-              type.icon,
-              size: 28,
-              color: selected ? Colors.white : t.accent,
+                      child: Icon(
+                        type.icon,
+                        size: 24,
+                        color: baseColor,
+                      ),
+                    ),
+                    FittedBox(
+                      fit: BoxFit.scaleDown,
+                      child: MainText(
+                        laundryServiceLabel(context, type),
+                        fontSize: 12,
+                        fontWeight: selected ? FontWeight.w800 : FontWeight.w700,
+                        color: selected ? Colors.white : t.text,
+                      ),
+                    ),
+                    // مؤشر تفعيل أنيق بالأسفل
+                    AnimatedContainer(
+                      duration: const Duration(milliseconds: 220),
+                      width: selected ? 20 : 6,
+                      height: 3.5,
+                      decoration: BoxDecoration(
+                        borderRadius: BorderRadius.circular(4),
+                        color: selected
+                            ? Colors.white
+                            : baseColor.withValues(alpha: 0.28),
+                      ),
+                    ),
+                  ],
+                ),
+              ],
             ),
           ),
-          FittedBox(
-            fit: BoxFit.scaleDown,
-            child: MainText(
-              laundryServiceLabel(context, type),
-              fontSize: 12.5,
-              fontWeight: selected ? FontWeight.w800 : FontWeight.w600,
-              color: selected ? t.accent : t.text,
-            ),
-          ),
-        ],
+        ),
       ),
     );
   }
@@ -226,13 +362,35 @@ class _NearbySection extends StatelessWidget {
             Column(
               spacing: 12,
               children: [
-                for (final laundry in list)
-                  LaundryCard(
-                    laundry: laundry,
-                    onTap: () => openLaundryDetails(
-                      context,
-                      id: laundry.id,
-                      preview: laundry,
+                for (var i = 0; i < list.length; i += 2)
+                  IntrinsicHeight(
+                    child: Row(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      spacing: 12,
+                      children: [
+                        Expanded(
+                          child: LaundryCard.grid(
+                            laundry: list[i],
+                            onTap: () => openLaundryDetails(
+                              context,
+                              id: list[i].id,
+                              preview: list[i],
+                            ),
+                          ),
+                        ),
+                        Expanded(
+                          child: i + 1 < list.length
+                              ? LaundryCard.grid(
+                                  laundry: list[i + 1],
+                                  onTap: () => openLaundryDetails(
+                                    context,
+                                    id: list[i + 1].id,
+                                    preview: list[i + 1],
+                                  ),
+                                )
+                              : const SizedBox.shrink(),
+                        ),
+                      ],
                     ),
                   ),
               ],

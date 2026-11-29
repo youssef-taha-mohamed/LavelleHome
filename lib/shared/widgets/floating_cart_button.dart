@@ -3,7 +3,6 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../../core/extension/extension_helper.dart';
 import '../../core/style/app_colors.dart';
-import '../../feature/cart/presentation/provider/provider.dart';
 import 'main_text.dart';
 
 class FloatingCartButton extends StatefulWidget {
@@ -71,8 +70,8 @@ class _FloatingCartButtonState extends State<FloatingCartButton>
 
   @override
   Widget build(BuildContext context) {
-    return Selector<CartProvider, int>(
-      selector: (context, provider) => provider.cartInfo?.count ?? 0,
+    return Selector<String, int>(
+      selector: (context, provider) =>  0,
       builder: (context, count, child) {
         WidgetsBinding.instance.addPostFrameCallback((_) {
           if (mounted) _onCountChanged(count);

@@ -1866,4 +1866,114 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get cancel => 'Cancel';
+
+  @override
+  String get guest_orders_message => 'Sign in to track your orders';
+
+  @override
+  String get orders_tab_active => 'Active';
+
+  @override
+  String get orders_tab_completed => 'Completed';
+
+  @override
+  String get orders_tab_cancelled => 'Cancelled';
+
+  @override
+  String get orders_empty_active_title => 'No active orders';
+
+  @override
+  String get orders_empty_active_message =>
+      'Start a new order and we\'ll come to you';
+
+  @override
+  String get orders_empty_completed_title => 'No completed orders yet';
+
+  @override
+  String get orders_empty_cancelled_title => 'No cancelled orders';
+
+  @override
+  String get start_new_order => 'Start a new order';
+
+  @override
+  String get confirm_delivery => 'Confirm receipt';
+
+  @override
+  String get confirm_delivery_prompt =>
+      'Did your order arrive? Confirm receipt';
+
+  @override
+  String get order_status_submitted => 'Order submitted';
+
+  @override
+  String get order_status_waiting_driver => 'Waiting for a driver';
+
+  @override
+  String get order_status_driver_assigned => 'Driver assigned';
+
+  @override
+  String get order_status_driver_arriving => 'Driver is on the way to you';
+
+  @override
+  String get order_status_received => 'Received by the laundry';
+
+  @override
+  String get order_status_processing => 'In progress';
+
+  @override
+  String get order_status_ready => 'Order ready';
+
+  @override
+  String get order_status_preparing_return => 'Preparing for delivery';
+
+  @override
+  String get order_status_driver_returning => 'Driver is bringing your order';
+
+  @override
+  String get order_status_delivered => 'Delivered, awaiting your confirmation';
+
+  @override
+  String get order_status_completed => 'Completed';
+
+  @override
+  String get order_status_cancelled => 'Cancelled';
+
+  @override
+  String get order_details => 'Order details';
+
+  @override
+  String get order_cancelled_info => 'This order has been cancelled';
+
+  @override
+  String get order_items_title => 'Order items';
+
+  @override
+  String get cancel_order => 'Cancel order';
+
+  @override
+  String get cannot_make_call => 'Unable to make a call';
+
+  @override
+  String get delivery_worker => 'Delivery driver';
+
+  @override
+  String get call_driver => 'Call driver';
+
+  @override
+  String get contact_phone => 'Contact phone';
+
+  @override
+  String get order_number => 'Order number';
+
+  @override
+  String get copied => 'Copied';
+
+  @override
+  String get order_date => 'Order date';
+
+  @override
+  String get track_order => 'Track order';
+
+  @override
+  String get rate_laundry => 'Rate laundry';
 }

@@ -15,8 +15,6 @@ import '../../feature/notifications/data/datasource/remote_datasource.dart';
 import '../../feature/notifications/data/repository/repository.dart';
 import '../../feature/setting/data/datasource/datasource.dart';
 import '../../feature/setting/data/repository/repository.dart';
-import '../../feature/cart/data/datasource/remote_datasource.dart';
-import '../../feature/cart/data/repository/remote_repository.dart';
 import '../../feature/user/data/data_sources/data_source.dart';
 import '../../feature/user/data/repositories/user.dart';
 import '../../shared/cubits/config/config_cubit.dart';
@@ -93,9 +91,9 @@ final class DependencyInjector {
           datasource: DependencyInjector._notificationDataSource,
         );
       })
-      ..registerLazySingleton<CartRepository>(() {
-        return CartRepository(dataSource: DependencyInjector._cartDataSource);
-      })
+      // ..registerLazySingleton<CartRepository>(() {
+      //   return CartRepository(dataSource: DependencyInjector._cartDataSource);
+      // })
       // ..registerLazySingleton<OrderRepository>(() {
       //   return OrderRepository(
       //     dataSource: DependencyInjector._orderDataSource,
@@ -188,12 +186,12 @@ final class DependencyInjector {
           client: DependencyInjector._dioNetworkClient,
         );
       })
-      ..registerLazySingleton<CartDataSource>(() {
-        return CartDataSource(
-          responseHandler: DependencyInjector._appResponseHandler,
-          client: DependencyInjector._dioNetworkClient,
-        );
-      })
+      // ..registerLazySingleton<CartDataSource>(() {
+      //   return CartDataSource(
+      //     responseHandler: DependencyInjector._appResponseHandler,
+      //     client: DependencyInjector._dioNetworkClient,
+      //   );
+      // })
       // ..registerLazySingleton<OrderDataSource>(() {
       //   return OrderDataSource(
       //     handler: DependencyInjector._konozResponseHandler,
@@ -318,9 +316,9 @@ final class DependencyInjector {
     return _sl<NotificationRepository>();
   }
 
-  static CartRepository get cartRepo {
-    return _sl<CartRepository>();
-  }
+  // static CartRepository get cartRepo {
+  //   return _sl<CartRepository>();
+  // }
 
   // static OrderRepository get orderRepo {
   //   return _sl<OrderRepository>();
@@ -379,9 +377,9 @@ final class DependencyInjector {
     return _sl<NotificationDatasource>();
   }
 
-  static CartDataSource get _cartDataSource {
-    return _sl<CartDataSource>();
-  }
+  // static CartDataSource get _cartDataSource {
+  //   return _sl<CartDataSource>();
+  // }
 
   // static OrderDataSource get _orderDataSource {
   //   return _sl<OrderDataSource>();

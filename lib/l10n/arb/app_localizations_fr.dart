@@ -1893,4 +1893,118 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get cancel => 'Annuler';
+
+  @override
+  String get guest_orders_message => 'Connectez-vous pour suivre vos commandes';
+
+  @override
+  String get orders_tab_active => 'En cours';
+
+  @override
+  String get orders_tab_completed => 'Terminées';
+
+  @override
+  String get orders_tab_cancelled => 'Annulées';
+
+  @override
+  String get orders_empty_active_title => 'Aucune commande en cours';
+
+  @override
+  String get orders_empty_active_message =>
+      'Passez une nouvelle commande et nous viendrons chez vous';
+
+  @override
+  String get orders_empty_completed_title =>
+      'Aucune commande terminée pour le moment';
+
+  @override
+  String get orders_empty_cancelled_title => 'Aucune commande annulée';
+
+  @override
+  String get start_new_order => 'Passer une nouvelle commande';
+
+  @override
+  String get confirm_delivery => 'Confirmer la réception';
+
+  @override
+  String get confirm_delivery_prompt =>
+      'Votre commande est arrivée ? Confirmez la réception';
+
+  @override
+  String get order_status_submitted => 'Commande envoyée';
+
+  @override
+  String get order_status_waiting_driver => 'En attente d\'un livreur';
+
+  @override
+  String get order_status_driver_assigned => 'Livreur assigné';
+
+  @override
+  String get order_status_driver_arriving =>
+      'Le livreur est en route vers vous';
+
+  @override
+  String get order_status_received => 'Reçue par la blanchisserie';
+
+  @override
+  String get order_status_processing => 'En cours de traitement';
+
+  @override
+  String get order_status_ready => 'Commande prête';
+
+  @override
+  String get order_status_preparing_return => 'Préparation de la livraison';
+
+  @override
+  String get order_status_driver_returning =>
+      'Le livreur apporte votre commande';
+
+  @override
+  String get order_status_delivered =>
+      'Livrée, en attente de votre confirmation';
+
+  @override
+  String get order_status_completed => 'Terminée';
+
+  @override
+  String get order_status_cancelled => 'Annulée';
+
+  @override
+  String get order_details => 'Détails de la commande';
+
+  @override
+  String get order_cancelled_info => 'Cette commande a été annulée';
+
+  @override
+  String get order_items_title => 'Articles de la commande';
+
+  @override
+  String get cancel_order => 'Annuler la commande';
+
+  @override
+  String get cannot_make_call => 'Impossible de passer l\'appel';
+
+  @override
+  String get delivery_worker => 'Livreur';
+
+  @override
+  String get call_driver => 'Appeler le livreur';
+
+  @override
+  String get contact_phone => 'Téléphone de contact';
+
+  @override
+  String get order_number => 'Numéro de commande';
+
+  @override
+  String get copied => 'Copié';
+
+  @override
+  String get order_date => 'Date de la commande';
+
+  @override
+  String get track_order => 'Suivre la commande';
+
+  @override
+  String get rate_laundry => 'Évaluer la blanchisserie';
 }
