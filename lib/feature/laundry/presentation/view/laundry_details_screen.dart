@@ -7,7 +7,8 @@ import '../../domain/repository/laundry_details_repo.dart';
 import '../cubits/laundry_details/laundry_details_cubit.dart';
 import 'widgets/external_map.dart';
 import 'widgets/laundry_details_section.dart';
-import 'widgets/lundry_card.dart';
+import 'widgets/laundry_header_card.dart';
+import 'widgets/laundry_services_catalog.dart';
 
 Future<void> openLaundryDetails(
   BuildContext context, {
@@ -79,7 +80,7 @@ class _DetailsView extends StatelessWidget {
                   ),
                 ),
                 Padding(
-                  padding: EdgeInsets.fromLTRB(16, topInset + 8, 16, 28),
+                  padding: EdgeInsets.fromLTRB(8, topInset + 8, 8, 28),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
@@ -87,9 +88,9 @@ class _DetailsView extends StatelessWidget {
                         alignment: AlignmentDirectional.centerStart,
                         child: const _BackButton(),
                       ),
-                      const SizedBox(height: 36),
+                      const SizedBox(height: 12),
                       if (summary != null)
-                        _HeaderCard(
+                        LaundryHeaderCard(
                           laundry: summary,
                           description: state.details?.description,
                         )
@@ -140,99 +141,6 @@ class _BackButton extends StatelessWidget {
 }
 
 // ═════════════════════════════════════════════════════════════
-// الهيدر: الشعار + الاسم + التقييم + المسافة + الحالة
-// ═════════════════════════════════════════════════════════════
-
-class _HeaderCard extends StatelessWidget {
-  final Laundry laundry;
-  final String? description;
-
-  const _HeaderCard({required this.laundry, this.description});
-
-  @override
-  Widget build(BuildContext context) {
-    final t = LavelleTheme.of(context);
-    final l10n = context.l10n;
-    final l = laundry;
-    final chip = laundryStatusChip(context, l.status);
-
-    return LavelleCard(
-      padding: const EdgeInsets.all(14),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              LaundryLogo(name: l.name, url: l.logoUrl),
-              const SizedBox(width: 14),
-              Expanded(
-                child: Column(
-                  mainAxisSize: MainAxisSize.min,
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  spacing: 7,
-                  children: [
-                    MainText(
-                      l.name,
-                      fontSize: 19,
-                      fontWeight: FontWeight.w800,
-                      color: t.text,
-                    ),
-                    if (l.rating != null)
-                      LavelleRatingBadge(
-                        rating: l.rating!,
-                        count: l.ratingCount,
-                      ),
-                    if (l.area != null || l.distanceKm != null)
-                      Wrap(
-                        spacing: 10,
-                        crossAxisAlignment: WrapCrossAlignment.center,
-                        children: [
-                          if (l.area != null)
-                            MainText(
-                              l.area!,
-                              fontSize: 12.5,
-                              fontWeight: FontWeight.w600,
-                              color: t.subText,
-                            ),
-                          if (l.distanceKm != null)
-                            Row(
-                              mainAxisSize: MainAxisSize.min,
-                              spacing: 4,
-                              children: [
-                                Icon(
-                                  Icons.near_me_rounded,
-                                  size: 14,
-                                  color: t.subText,
-                                ),
-                                MainText(
-                                  '${l.distanceKm!.toStringAsFixed(1)} ${l10n.unit_km}',
-                                  fontSize: 12.5,
-                                  color: t.subText,
-                                ),
-                              ],
-                            ),
-                        ],
-                      ),
-                    ?chip,
-                  ],
-                ),
-              ),
-            ],
-          ),
-          if (description != null) ...[
-            const SizedBox(height: 12),
-            Divider(height: 1, color: t.border),
-            const SizedBox(height: 12),
-            MainText(description!, fontSize: 13.5, color: t.subText),
-          ],
-        ],
-      ),
-    );
-  }
-}
-
-// ═════════════════════════════════════════════════════════════
 // المحتوى حسب الحالة
 // ═════════════════════════════════════════════════════════════
 
@@ -276,7 +184,7 @@ class _DetailsBody extends StatelessWidget {
               ),
             DetailsSection(
               title: l10n.services_and_prices,
-              child: ServicesSection(groups: d.serviceGroups),
+              child: LaundryServicesCatalog(groups: d.serviceGroups),
             ),
             DetailsSection(
               title: l10n.working_hours,

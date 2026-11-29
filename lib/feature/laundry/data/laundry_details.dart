@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart' show TimeOfDay;
+import 'package:flutter/material.dart' show Color, TimeOfDay;
 import '../../address/domain/entities/address.dart';
 import 'module/laundry_model.dart';
 
@@ -16,6 +16,8 @@ class PriceItem {
   final String name;
   final double price;
   final PricingUnit unit;
+  final String? imageUrl;
+  final Color? color;
 
   /// الاختيار الافتراضي للقطعة (مثلاً الجاكيت والبالطو والبنطلون: تعليق).
   /// يظهر كافتراضي ويستطيع العميل تغييره. null = لا افتراضي.
@@ -25,6 +27,8 @@ class PriceItem {
     required this.name,
     required this.price,
     this.unit = PricingUnit.piece,
+    this.imageUrl,
+    this.color,
     this.defaultFinish,
   });
 }
