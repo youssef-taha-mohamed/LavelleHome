@@ -1970,45 +1970,6 @@ class AppLocalizationsFr extends AppLocalizations {
   String get order_status_cancelled => 'Annulée';
 
   @override
-  String get order_details => 'Détails de la commande';
-
-  @override
-  String get order_cancelled_info => 'Cette commande a été annulée';
-
-  @override
-  String get order_items_title => 'Articles de la commande';
-
-  @override
-  String get cancel_order => 'Annuler la commande';
-
-  @override
-  String get cannot_make_call => 'Impossible de passer l\'appel';
-
-  @override
-  String get delivery_worker => 'Livreur';
-
-  @override
-  String get call_driver => 'Appeler le livreur';
-
-  @override
-  String get contact_phone => 'Téléphone de contact';
-
-  @override
-  String get order_number => 'Numéro de commande';
-
-  @override
-  String get copied => 'Copié';
-
-  @override
-  String get order_date => 'Date de la commande';
-
-  @override
-  String get track_order => 'Suivre la commande';
-
-  @override
-  String get rate_laundry => 'Évaluer la blanchisserie';
-
-  @override
   String get order_mode_quick => 'Demande rapide';
 
   @override
@@ -2028,4 +1989,43 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get order_notes_hint =>
       'Ajouter des notes pour la blanchisserie (optionnel)';
+
+  @override
+  String get order_details => 'Détails de la commande';
+
+  @override
+  String get order_items_title => 'Articles de la commande';
+
+  @override
+  String get order_number => 'Numéro de commande';
+
+  @override
+  String get order_date => 'Date de la commande';
+
+  @override
+  String get copied => 'Copié';
+
+  @override
+  String get track_order => 'Suivre la commande';
+
+  @override
+  String get rate_laundry => 'Évaluer votre expérience';
+
+  @override
+  String get cancel_order => 'Annuler la commande';
+
+  @override
+  String get delivery_worker => 'Livreur';
+
+  @override
+  String get call_driver => 'Appeler';
+
+  @override
+  String get cannot_make_call => 'Impossible de passer l\'appel';
+
+  @override
+  String get contact_phone => 'Téléphone de contact';
+
+  @override
+  String get order_cancelled_info => 'Cette commande a été annulée';
 }

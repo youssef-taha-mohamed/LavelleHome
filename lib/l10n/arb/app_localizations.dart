@@ -3754,84 +3754,6 @@ abstract class AppLocalizations {
   /// **'Cancelled'**
   String get order_status_cancelled;
 
-  /// No description provided for @order_details.
-  ///
-  /// In en, this message translates to:
-  /// **'Order details'**
-  String get order_details;
-
-  /// No description provided for @order_cancelled_info.
-  ///
-  /// In en, this message translates to:
-  /// **'This order has been cancelled'**
-  String get order_cancelled_info;
-
-  /// No description provided for @order_items_title.
-  ///
-  /// In en, this message translates to:
-  /// **'Order items'**
-  String get order_items_title;
-
-  /// No description provided for @cancel_order.
-  ///
-  /// In en, this message translates to:
-  /// **'Cancel order'**
-  String get cancel_order;
-
-  /// No description provided for @cannot_make_call.
-  ///
-  /// In en, this message translates to:
-  /// **'Unable to make a call'**
-  String get cannot_make_call;
-
-  /// No description provided for @delivery_worker.
-  ///
-  /// In en, this message translates to:
-  /// **'Delivery driver'**
-  String get delivery_worker;
-
-  /// No description provided for @call_driver.
-  ///
-  /// In en, this message translates to:
-  /// **'Call driver'**
-  String get call_driver;
-
-  /// No description provided for @contact_phone.
-  ///
-  /// In en, this message translates to:
-  /// **'Contact phone'**
-  String get contact_phone;
-
-  /// No description provided for @order_number.
-  ///
-  /// In en, this message translates to:
-  /// **'Order number'**
-  String get order_number;
-
-  /// No description provided for @copied.
-  ///
-  /// In en, this message translates to:
-  /// **'Copied'**
-  String get copied;
-
-  /// No description provided for @order_date.
-  ///
-  /// In en, this message translates to:
-  /// **'Order date'**
-  String get order_date;
-
-  /// No description provided for @track_order.
-  ///
-  /// In en, this message translates to:
-  /// **'Track order'**
-  String get track_order;
-
-  /// No description provided for @rate_laundry.
-  ///
-  /// In en, this message translates to:
-  /// **'Rate laundry'**
-  String get rate_laundry;
-
   /// No description provided for @order_mode_quick.
   ///
   /// In en, this message translates to:
@@ -3867,6 +3789,84 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Add notes for the laundry (optional)'**
   String get order_notes_hint;
+
+  /// No description provided for @order_details.
+  ///
+  /// In en, this message translates to:
+  /// **'Order details'**
+  String get order_details;
+
+  /// No description provided for @order_items_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Order items'**
+  String get order_items_title;
+
+  /// No description provided for @order_number.
+  ///
+  /// In en, this message translates to:
+  /// **'Order number'**
+  String get order_number;
+
+  /// No description provided for @order_date.
+  ///
+  /// In en, this message translates to:
+  /// **'Order date'**
+  String get order_date;
+
+  /// No description provided for @copied.
+  ///
+  /// In en, this message translates to:
+  /// **'Copied'**
+  String get copied;
+
+  /// No description provided for @track_order.
+  ///
+  /// In en, this message translates to:
+  /// **'Track order'**
+  String get track_order;
+
+  /// No description provided for @rate_laundry.
+  ///
+  /// In en, this message translates to:
+  /// **'Rate your experience'**
+  String get rate_laundry;
+
+  /// No description provided for @cancel_order.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel order'**
+  String get cancel_order;
+
+  /// No description provided for @delivery_worker.
+  ///
+  /// In en, this message translates to:
+  /// **'Delivery worker'**
+  String get delivery_worker;
+
+  /// No description provided for @call_driver.
+  ///
+  /// In en, this message translates to:
+  /// **'Call'**
+  String get call_driver;
+
+  /// No description provided for @cannot_make_call.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t place the call'**
+  String get cannot_make_call;
+
+  /// No description provided for @contact_phone.
+  ///
+  /// In en, this message translates to:
+  /// **'Contact phone'**
+  String get contact_phone;
+
+  /// No description provided for @order_cancelled_info.
+  ///
+  /// In en, this message translates to:
+  /// **'This order was cancelled'**
+  String get order_cancelled_info;
 }
 
 class _AppLocalizationsDelegate

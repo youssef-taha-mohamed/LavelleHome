@@ -1923,45 +1923,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get order_status_cancelled => 'ملغي';
 
   @override
-  String get order_details => 'تفاصيل الطلب';
-
-  @override
-  String get order_cancelled_info => 'تم إلغاء هذا الطلب';
-
-  @override
-  String get order_items_title => 'عناصر الطلب';
-
-  @override
-  String get cancel_order => 'إلغاء الطلب';
-
-  @override
-  String get cannot_make_call => 'تعذر إجراء المكالمة';
-
-  @override
-  String get delivery_worker => 'مندوب التوصيل';
-
-  @override
-  String get call_driver => 'الاتصال بالمندوب';
-
-  @override
-  String get contact_phone => 'رقم التواصل';
-
-  @override
-  String get order_number => 'رقم الطلب';
-
-  @override
-  String get copied => 'تم النسخ';
-
-  @override
-  String get order_date => 'تاريخ الطلب';
-
-  @override
-  String get track_order => 'تتبع الطلب';
-
-  @override
-  String get rate_laundry => 'تقييم المغسلة';
-
-  @override
   String get order_mode_quick => 'طلب سريع';
 
   @override
@@ -1979,4 +1940,43 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get order_notes_hint => 'أضف ملاحظات للمغسلة (اختياري)';
+
+  @override
+  String get order_details => 'تفاصيل الطلب';
+
+  @override
+  String get order_items_title => 'عناصر الطلب';
+
+  @override
+  String get order_number => 'رقم الطلب';
+
+  @override
+  String get order_date => 'تاريخ الطلب';
+
+  @override
+  String get copied => 'تم النسخ';
+
+  @override
+  String get track_order => 'تتبع الطلب';
+
+  @override
+  String get rate_laundry => 'قيّم تجربتك';
+
+  @override
+  String get cancel_order => 'إلغاء الطلب';
+
+  @override
+  String get delivery_worker => 'مندوب التوصيل';
+
+  @override
+  String get call_driver => 'اتصال';
+
+  @override
+  String get cannot_make_call => 'تعذّر إجراء الاتصال';
+
+  @override
+  String get contact_phone => 'رقم التواصل';
+
+  @override
+  String get order_cancelled_info => 'تم إلغاء هذا الطلب';
 }

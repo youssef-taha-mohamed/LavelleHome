@@ -1,7 +1,7 @@
-import '../../../../shared/widgets/shared_widgets.dart';
-import '../../../laundry/domain/repository/laundry_repository.dart';
-import '../../data/module/order_summary.dart';
-import '../../domain/repository/orders_repository.dart';
+import '../../../../../shared/widgets/shared_widgets.dart';
+import '../../../../laundry/domain/repository/laundry_repository.dart';
+import '../../../data/module/order_summary.dart';
+import '../../../domain/repository/orders_repository.dart';
 
 part 'orders_state.dart';
 

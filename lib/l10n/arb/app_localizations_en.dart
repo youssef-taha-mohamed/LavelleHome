@@ -1939,45 +1939,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get order_status_cancelled => 'Cancelled';
 
   @override
-  String get order_details => 'Order details';
-
-  @override
-  String get order_cancelled_info => 'This order has been cancelled';
-
-  @override
-  String get order_items_title => 'Order items';
-
-  @override
-  String get cancel_order => 'Cancel order';
-
-  @override
-  String get cannot_make_call => 'Unable to make a call';
-
-  @override
-  String get delivery_worker => 'Delivery driver';
-
-  @override
-  String get call_driver => 'Call driver';
-
-  @override
-  String get contact_phone => 'Contact phone';
-
-  @override
-  String get order_number => 'Order number';
-
-  @override
-  String get copied => 'Copied';
-
-  @override
-  String get order_date => 'Order date';
-
-  @override
-  String get track_order => 'Track order';
-
-  @override
-  String get rate_laundry => 'Rate laundry';
-
-  @override
   String get order_mode_quick => 'Quick request';
 
   @override
@@ -1996,4 +1957,43 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get order_notes_hint => 'Add notes for the laundry (optional)';
+
+  @override
+  String get order_details => 'Order details';
+
+  @override
+  String get order_items_title => 'Order items';
+
+  @override
+  String get order_number => 'Order number';
+
+  @override
+  String get order_date => 'Order date';
+
+  @override
+  String get copied => 'Copied';
+
+  @override
+  String get track_order => 'Track order';
+
+  @override
+  String get rate_laundry => 'Rate your experience';
+
+  @override
+  String get cancel_order => 'Cancel order';
+
+  @override
+  String get delivery_worker => 'Delivery worker';
+
+  @override
+  String get call_driver => 'Call';
+
+  @override
+  String get cannot_make_call => 'Couldn\'t place the call';
+
+  @override
+  String get contact_phone => 'Contact phone';
+
+  @override
+  String get order_cancelled_info => 'This order was cancelled';
 }

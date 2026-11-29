@@ -2,7 +2,7 @@ import '../../../../shared/widgets/shared_widgets.dart';
 import '../../../botttom_nav_bar/provider/nav_bar.dart';
 import '../../data/module/order_summary.dart';
 import '../../domain/repository/orders_repository.dart';
-import '../cubit/orders_cubit.dart';
+import '../cubits/order/orders_cubit.dart';
 import 'my_order_details_screen.dart';
 import 'widgets/order_card.dart';
 
@@ -293,7 +293,11 @@ class _OrdersBody extends StatelessWidget {
               for (final o in list)
                 MyOrderCard(
                   order: o,
-                  onTap: () => openOrderDetails(context, order: o),
+                  onTap: () async {
+                    await openOrderDetails(context, order: o);
+                    // الحالة قد تتغير (إلغاء، تأكيد...) فنحدّث القائمة عند العودة
+                    if (context.mounted) cubit.load(silent: true);
+                  },
                   // TODO(خطوة 14): افتح تأكيد الاستلام للطلب o.id
                   onConfirmDelivery: () =>
                       _comingSoon(context, 'Step 14 · Delivery confirmation'),
