@@ -77,7 +77,7 @@ class _DetailsView extends StatelessWidget {
                   ),
                 ),
                 Padding(
-                  padding: EdgeInsets.fromLTRB(16, topInset + 8, 16, 28),
+                  padding: EdgeInsets.fromLTRB(8, topInset + 8, 8, 28),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [

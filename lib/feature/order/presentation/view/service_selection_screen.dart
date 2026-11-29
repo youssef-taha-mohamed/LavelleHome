@@ -287,11 +287,7 @@ class _ModeTab extends StatelessWidget {
             mainAxisAlignment: MainAxisAlignment.center,
             spacing: 6,
             children: [
-              Icon(
-                icon,
-                size: 17,
-                color: selected ? Colors.white : t.subText,
-              ),
+              Icon(icon, size: 17, color: selected ? Colors.white : t.subText),
               Flexible(
                 child: MainText(
                   label,
@@ -540,7 +536,9 @@ class _QuickServiceTile extends StatelessWidget {
                               ),
                             ),
                             child: Icon(
-                              selected ? Icons.check_rounded : Icons.add_rounded,
+                              selected
+                                  ? Icons.check_rounded
+                                  : Icons.add_rounded,
                               size: 14,
                               color: color,
                             ),
@@ -809,53 +807,53 @@ class _SummaryBar extends StatelessWidget {
                   Expanded(
                     child: isQuick
                         ? (!draft.hasQuickSelection
-                            ? MainText(
-                                l10n.select_services_hint,
-                                fontSize: 13,
-                                color: t.subText,
-                              )
-                            : Column(
-                                mainAxisSize: MainAxisSize.min,
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                spacing: 2,
-                                children: [
-                                  MainText(
-                                    l10n.order_mode_quick,
-                                    fontSize: 11.5,
-                                    color: t.subText,
-                                  ),
-                                  MainText(
-                                    '${draft.quickGroupIds.length} ${l10n.services_and_prices}',
-                                    fontSize: 16,
-                                    fontWeight: FontWeight.w800,
-                                    color: t.accent,
-                                  ),
-                                ],
-                              ))
+                              ? MainText(
+                                  l10n.select_services_hint,
+                                  fontSize: 13,
+                                  color: t.subText,
+                                )
+                              : Column(
+                                  mainAxisSize: MainAxisSize.min,
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  spacing: 2,
+                                  children: [
+                                    MainText(
+                                      l10n.order_mode_quick,
+                                      fontSize: 11.5,
+                                      color: t.subText,
+                                    ),
+                                    MainText(
+                                      '${draft.quickGroupIds.length} ${l10n.services_and_prices}',
+                                      fontSize: 16,
+                                      fontWeight: FontWeight.w800,
+                                      color: t.accent,
+                                    ),
+                                  ],
+                                ))
                         : (draft.isEmpty
-                            ? MainText(
-                                l10n.select_services_hint,
-                                fontSize: 13,
-                                color: t.subText,
-                              )
-                            : Column(
-                                mainAxisSize: MainAxisSize.min,
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                spacing: 2,
-                                children: [
-                                  MainText(
-                                    '${kPriceIsEstimate ? l10n.estimated_total : l10n.order_total} · ${l10n.items_label} ${draft.lineCount}',
-                                    fontSize: 11.5,
-                                    color: t.subText,
-                                  ),
-                                  MainText(
-                                    '${formatMoney(draft.subtotal)} ${l10n.currency_egp}',
-                                    fontSize: 18,
-                                    fontWeight: FontWeight.w800,
-                                    color: t.accent,
-                                  ),
-                                ],
-                              )),
+                              ? MainText(
+                                  l10n.select_services_hint,
+                                  fontSize: 13,
+                                  color: t.subText,
+                                )
+                              : Column(
+                                  mainAxisSize: MainAxisSize.min,
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  spacing: 2,
+                                  children: [
+                                    MainText(
+                                      '${kPriceIsEstimate ? l10n.estimated_total : l10n.order_total} · ${l10n.items_label} ${draft.lineCount}',
+                                      fontSize: 11.5,
+                                      color: t.subText,
+                                    ),
+                                    MainText(
+                                      '${formatMoney(draft.subtotal)} ${l10n.currency_egp}',
+                                      fontSize: 18,
+                                      fontWeight: FontWeight.w800,
+                                      color: t.accent,
+                                    ),
+                                  ],
+                                )),
                   ),
                   LavelleButton(
                     title: isQuick ? l10n.send_request : l10n.review_order,
@@ -1074,14 +1072,15 @@ class _ServiceSectionsState extends State<_ServiceSections> {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       spacing: 14,
       children: [
-        // 1. شريط تبويبات هادئ وموحّد اللون للتنقل السريع بين الخدمات
+        // 1. تبويبات الخدمات بأسلوب الأقواس والميداليات المتناغم مع الرئيسية
         SizedBox(
-          height: 46,
+          height: 108,
           child: ListView.separated(
             scrollDirection: Axis.horizontal,
             clipBehavior: Clip.none,
+            padding: const EdgeInsets.symmetric(vertical: 4),
             itemCount: groups.length,
-            separatorBuilder: (_, _) => const SizedBox(width: 8),
+            separatorBuilder: (_, _) => const SizedBox(width: 10),
             itemBuilder: (context, index) {
               return _DetailedGroupTab(
                 group: groups[index],
@@ -1092,7 +1091,7 @@ class _ServiceSectionsState extends State<_ServiceSections> {
           ),
         ),
 
-        // 2. بطاقة واحدة نظيفة وهادئة تضم أصناف الفئة المختارة بدون تكرار
+        // 2. بطاقة الأصناف بتدرج علوي ناعم وفقاعات متناسقة مع الهوية الجمالية
         AnimatedSwitcher(
           duration: const Duration(milliseconds: 220),
           switchInCurve: Curves.easeOutCubic,
@@ -1125,70 +1124,145 @@ class _DetailedGroupTab extends StatelessWidget {
     final selectedCount = context.select<OrderDraftCubit, int>(
       (c) => c.state.lines.values.where((l) => l.groupId == group.id).length,
     );
-    final radius = BorderRadius.circular(23);
+    const archRadius = BorderRadius.vertical(
+      top: Radius.circular(44),
+      bottom: Radius.circular(20),
+    );
 
-    return Material(
-      color: Colors.transparent,
-      borderRadius: radius,
-      child: InkWell(
-        borderRadius: radius,
-        onTap: onTap,
-        child: AnimatedContainer(
-          duration: const Duration(milliseconds: 200),
-          curve: Curves.easeOutCubic,
-          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
-          decoration: BoxDecoration(
-            borderRadius: radius,
-            gradient: selected ? LavelleGradients.primary : null,
-            color: selected ? null : t.card,
-            border: Border.all(
-              color: selected ? Colors.transparent : t.border,
-            ),
-            boxShadow: selected
-                ? [
-                    BoxShadow(
-                      color: MyColors.primaryColor.withValues(alpha: 0.24),
-                      blurRadius: 10,
-                      offset: const Offset(0, 4),
+    return AnimatedSlide(
+      offset: selected ? const Offset(0, -0.05) : Offset.zero,
+      duration: const Duration(milliseconds: 240),
+      curve: Curves.easeOutBack,
+      child: Material(
+        color: Colors.transparent,
+        borderRadius: archRadius,
+        child: InkWell(
+          borderRadius: archRadius,
+          onTap: onTap,
+          child: AnimatedContainer(
+            duration: const Duration(milliseconds: 220),
+            curve: Curves.easeOutCubic,
+            width: 90,
+            padding: const EdgeInsets.fromLTRB(8, 8, 8, 9),
+            decoration: BoxDecoration(
+              borderRadius: archRadius,
+              gradient: selected
+                  ? LavelleGradients.primary
+                  : LinearGradient(
+                      begin: Alignment.topCenter,
+                      end: Alignment.bottomCenter,
+                      colors: [t.accent.withValues(alpha: 0.08), t.card],
                     ),
-                  ]
-                : null,
-          ),
-          child: Row(
-            mainAxisSize: MainAxisSize.min,
-            spacing: 7,
-            children: [
-              Icon(
-                icon,
-                size: 16,
-                color: selected ? Colors.white : t.accent,
+              border: Border.all(
+                color: selected
+                    ? Colors.transparent
+                    : t.accent.withValues(alpha: 0.22),
+                width: selected ? 1.5 : 1,
               ),
-              MainText(
-                group.name,
-                fontSize: 13,
-                fontWeight: selected ? FontWeight.w800 : FontWeight.w700,
-                color: selected ? Colors.white : t.text,
-              ),
-              if (selectedCount > 0)
-                Container(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 6.5,
-                    vertical: 1.5,
+              boxShadow: [
+                if (selected)
+                  BoxShadow(
+                    color: MyColors.primaryColor.withValues(alpha: 0.30),
+                    blurRadius: 14,
+                    offset: const Offset(0, 6),
+                  )
+                else
+                  BoxShadow(
+                    color: t.shadow,
+                    blurRadius: 8,
+                    offset: const Offset(0, 3),
                   ),
-                  decoration: BoxDecoration(
-                    color: selected
-                        ? Colors.white.withValues(alpha: 0.24)
-                        : t.accent,
-                    borderRadius: BorderRadius.circular(10),
-                  ),
-                  child: MainText(
-                    '$selectedCount',
-                    fontSize: 11,
-                    fontWeight: FontWeight.w800,
-                    color: Colors.white,
+              ],
+            ),
+            child: Stack(
+              clipBehavior: Clip.none,
+              children: [
+                // فقاعة زخرفية ناعمة
+                PositionedDirectional(
+                  top: 2,
+                  start: 4,
+                  child: Container(
+                    width: 6,
+                    height: 6,
+                    decoration: BoxDecoration(
+                      shape: BoxShape.circle,
+                      color: selected
+                          ? Colors.white.withValues(alpha: 0.28)
+                          : t.accent.withValues(alpha: 0.18),
+                    ),
                   ),
                 ),
-            ],
+                // شارة عدد الأصناف المختارة
+                if (selectedCount > 0)
+                  PositionedDirectional(
+                    top: -2,
+                    end: 0,
+                    child: Container(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 6,
+                        vertical: 2,
+                      ),
+                      decoration: BoxDecoration(
+                        color: selected ? Colors.white : t.accent,
+                        borderRadius: BorderRadius.circular(10),
+                      ),
+                      child: MainText(
+                        '$selectedCount',
+                        fontSize: 10,
+                        fontWeight: FontWeight.w900,
+                        color: selected ? t.accent : Colors.white,
+                      ),
+                    ),
+                  ),
+                Column(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    AnimatedContainer(
+                      duration: const Duration(milliseconds: 220),
+                      width: 44,
+                      height: 44,
+                      decoration: BoxDecoration(
+                        shape: BoxShape.circle,
+                        color: selected
+                            ? Colors.white
+                            : t.accent.withValues(alpha: 0.13),
+                        boxShadow: [
+                          if (selected)
+                            BoxShadow(
+                              color: Colors.black.withValues(alpha: 0.10),
+                              blurRadius: 6,
+                              offset: const Offset(0, 3),
+                            ),
+                        ],
+                      ),
+                      child: Icon(icon, size: 21, color: t.accent),
+                    ),
+                    FittedBox(
+                      fit: BoxFit.scaleDown,
+                      child: MainText(
+                        group.name,
+                        fontSize: 11.5,
+                        fontWeight: selected
+                            ? FontWeight.w800
+                            : FontWeight.w700,
+                        color: selected ? Colors.white : t.text,
+                      ),
+                    ),
+                    AnimatedContainer(
+                      duration: const Duration(milliseconds: 200),
+                      width: selected ? 18 : 6,
+                      height: 3,
+                      decoration: BoxDecoration(
+                        borderRadius: BorderRadius.circular(4),
+                        color: selected
+                            ? Colors.white
+                            : t.accent.withValues(alpha: 0.25),
+                      ),
+                    ),
+                  ],
+                ),
+              ],
+            ),
           ),
         ),
       ),
@@ -1204,16 +1278,106 @@ class _DetailedGroupStage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final t = LavelleTheme.of(context);
+    final icon = group.type?.icon ?? Icons.local_laundry_service_rounded;
+    const cardRadius = BorderRadius.vertical(
+      top: Radius.circular(28),
+      bottom: Radius.circular(22),
+    );
 
-    return LavelleCard(
-      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 6),
+    return Container(
+      clipBehavior: Clip.antiAlias,
+      decoration: BoxDecoration(
+        color: t.card,
+        borderRadius: cardRadius,
+        border: Border.all(color: t.accent.withValues(alpha: 0.16)),
+        boxShadow: [
+          BoxShadow(
+            color: t.shadow,
+            blurRadius: 20,
+            spreadRadius: -4,
+            offset: const Offset(0, 8),
+          ),
+        ],
+      ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          for (var i = 0; i < group.items.length; i++) ...[
-            if (i > 0) Divider(height: 1, color: t.border.withValues(alpha: 0.6)),
-            _DetailedCleanItemRow(group: group, item: group.items[i]),
-          ],
+          // هيدر ناعم بفقاعات وأيقونة مائية خلفية
+          Container(
+            padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+            clipBehavior: Clip.antiAlias,
+            decoration: BoxDecoration(
+              gradient: LinearGradient(
+                begin: AlignmentDirectional.topStart,
+                end: AlignmentDirectional.bottomEnd,
+                colors: [
+                  t.accent.withValues(alpha: 0.10),
+                  t.accent.withValues(alpha: 0.03),
+                ],
+              ),
+              border: Border(
+                bottom: BorderSide(color: t.accent.withValues(alpha: 0.12)),
+              ),
+            ),
+            child: Stack(
+              clipBehavior: Clip.none,
+              children: [
+                PositionedDirectional(
+                  end: -8,
+                  bottom: -16,
+                  child: Transform.rotate(
+                    angle: -0.2,
+                    child: Icon(
+                      icon,
+                      size: 54,
+                      color: t.accent.withValues(alpha: 0.08),
+                    ),
+                  ),
+                ),
+                Row(
+                  spacing: 10,
+                  children: [
+                    Container(
+                      width: 34,
+                      height: 34,
+                      decoration: BoxDecoration(
+                        shape: BoxShape.circle,
+                        color: t.accent.withValues(alpha: 0.14),
+                      ),
+                      child: Icon(icon, size: 17, color: t.accent),
+                    ),
+                    Expanded(
+                      child: MainText(
+                        group.name,
+                        fontSize: 15,
+                        fontWeight: FontWeight.w800,
+                        color: t.text,
+                      ),
+                    ),
+                    MainText(
+                      '${group.items.length} ${context.l10n.items_label}',
+                      fontSize: 11.5,
+                      fontWeight: FontWeight.w700,
+                      color: t.accent,
+                    ),
+                  ],
+                ),
+              ],
+            ),
+          ),
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 4),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                for (var i = 0; i < group.items.length; i++) ...[
+                  if (i > 0)
+                    Divider(height: 1, color: t.border.withValues(alpha: 0.6)),
+                  _DetailedCleanItemRow(group: group, item: group.items[i]),
+                ],
+              ],
+            ),
+          ),
         ],
       ),
     );
@@ -1331,8 +1495,7 @@ class _DetailedCleanItemRow extends StatelessWidget {
                   color: t.accent.withValues(alpha: isSelected ? 0.12 : 0.06),
                   borderRadius: BorderRadius.circular(13),
                 ),
-                child: item.imageUrl != null &&
-                        item.imageUrl!.trim().isNotEmpty
+                child: item.imageUrl != null && item.imageUrl!.trim().isNotEmpty
                     ? ClipRRect(
                         borderRadius: BorderRadius.circular(9),
                         child: Image.network(
@@ -1369,7 +1532,9 @@ class _DetailedCleanItemRow extends StatelessWidget {
                       '${formatMoney(item.price)} ${l10n.currency_egp} · ${pricingUnitLabel(context, item.unit)}',
                       fontSize: 12,
                       color: isSelected ? t.accent : t.subText,
-                      fontWeight: isSelected ? FontWeight.w700 : FontWeight.w500,
+                      fontWeight: isSelected
+                          ? FontWeight.w700
+                          : FontWeight.w500,
                     ),
                   ],
                 ),
@@ -1485,8 +1650,9 @@ class _ContextualFinishBar extends StatelessWidget {
                                   ? '${garmentFinishLabel(context, f)} ($q)'
                                   : garmentFinishLabel(context, f),
                               fontSize: 12,
-                              fontWeight:
-                                  active ? FontWeight.w800 : FontWeight.w600,
+                              fontWeight: active
+                                  ? FontWeight.w800
+                                  : FontWeight.w600,
                               color: active ? t.accent : t.subText,
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
