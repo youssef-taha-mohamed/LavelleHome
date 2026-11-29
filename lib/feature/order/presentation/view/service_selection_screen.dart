@@ -621,226 +621,6 @@ class _QuickServiceTile extends StatelessWidget {
 }
 
 // ═════════════════════════════════════════════════════════════
-// الخيار الثاني: مجموعة خدمة + أصنافها بالتفصيل
-// ═════════════════════════════════════════════════════════════
-
-class _GroupCard extends StatelessWidget {
-  final ServiceGroup group;
-
-  const _GroupCard({required this.group});
-
-  @override
-  Widget build(BuildContext context) {
-    final t = LavelleTheme.of(context);
-    final color = _serviceColor(group.type, t.accent);
-    final icon = group.type?.icon ?? Icons.local_laundry_service_rounded;
-
-    // عدد الأصناف المختارة من هذه المجموعة (للشارة بجوار الاسم)
-    final selectedCount = context.select<OrderDraftCubit, int>(
-      (c) => c.state.lines.values.where((l) => l.groupId == group.id).length,
-    );
-
-    return LavelleCard(
-      padding: EdgeInsets.zero,
-      borderColor: color.withValues(alpha: 0.22),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          Container(
-            padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
-            decoration: BoxDecoration(
-              gradient: LinearGradient(
-                begin: AlignmentDirectional.centerStart,
-                end: AlignmentDirectional.centerEnd,
-                colors: [
-                  color.withValues(alpha: 0.14),
-                  color.withValues(alpha: 0.04),
-                ],
-              ),
-              border: Border(
-                bottom: BorderSide(color: color.withValues(alpha: 0.14)),
-              ),
-            ),
-            child: Row(
-              spacing: 12,
-              children: [
-                Container(
-                  width: 38,
-                  height: 38,
-                  decoration: BoxDecoration(
-                    shape: BoxShape.circle,
-                    color: color,
-                  ),
-                  child: Icon(icon, size: 19, color: Colors.white),
-                ),
-                Expanded(
-                  child: MainText(
-                    group.name,
-                    fontSize: 15.5,
-                    fontWeight: FontWeight.w800,
-                    color: t.text,
-                  ),
-                ),
-                if (selectedCount > 0)
-                  Container(
-                    width: 26,
-                    height: 26,
-                    alignment: Alignment.center,
-                    decoration: BoxDecoration(
-                      shape: BoxShape.circle,
-                      color: color,
-                    ),
-                    child: MainText(
-                      '$selectedCount',
-                      fontSize: 12,
-                      fontWeight: FontWeight.w800,
-                      color: Colors.white,
-                    ),
-                  ),
-              ],
-            ),
-          ),
-          Padding(
-            padding: const EdgeInsets.fromLTRB(12, 6, 12, 6),
-            child: Column(
-              children: [
-                if (group.hasFinishChoice) ...[
-                  Padding(
-                    padding: const EdgeInsets.symmetric(vertical: 6),
-                    child: Align(
-                      alignment: AlignmentDirectional.centerStart,
-                      child: MainText(
-                        context.l10n.finish_choice_hint,
-                        fontSize: 12,
-                        color: t.subText,
-                      ),
-                    ),
-                  ),
-                ],
-                for (var i = 0; i < group.items.length; i++) ...[
-                  if (i > 0 || group.hasFinishChoice)
-                    Divider(height: 1, color: t.border.withValues(alpha: 0.6)),
-                  _ItemRow(group: group, item: group.items[i], color: color),
-                ],
-              ],
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-}
-
-class _ItemRow extends StatelessWidget {
-  final ServiceGroup group;
-  final PriceItem item;
-  final Color color;
-
-  const _ItemRow({
-    required this.group,
-    required this.item,
-    required this.color,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    final t = LavelleTheme.of(context);
-    final l10n = context.l10n;
-    // قطع الخدمات التي فيها كي: تعليق أو تطبيق لكل قطعة
-    if (group.hasFinishChoice && item.unit == PricingUnit.piece) {
-      return _FinishItemRow(group: group, item: item, color: color);
-    }
-
-    final cubit = context.read<OrderDraftCubit>();
-    final key = OrderDraftCubit.keyOf(group, item);
-    final qty = context.select<OrderDraftCubit, double>(
-      (c) => c.state.quantityOf(key),
-    );
-    final itemColor = item.color ?? color;
-
-    void openMeasure() => showMeasureSheet(
-      context,
-      item: item,
-      initial: qty,
-      onSave: (v) => cubit.setQuantity(group, item, v),
-    );
-
-    final Widget control;
-    if (item.unit == PricingUnit.piece) {
-      control = qty == 0
-          ? _AddButton(onTap: () => cubit.increment(group, item))
-          : _Stepper(
-              quantity: qty.round(),
-              onIncrement: () => cubit.increment(group, item),
-              onDecrement: () => cubit.decrement(group, item),
-            );
-    } else {
-      control = qty == 0
-          ? _AddButton(onTap: openMeasure)
-          : _MeasureChip(
-              label: quantityLabel(context, item.unit, qty),
-              onTap: openMeasure,
-            );
-    }
-
-    return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 10),
-      child: Row(
-        spacing: 10,
-        children: [
-          Container(
-            width: 38,
-            height: 38,
-            padding: const EdgeInsets.all(4),
-            decoration: BoxDecoration(
-              shape: BoxShape.circle,
-              color: itemColor.withValues(alpha: 0.12),
-            ),
-            child: item.imageUrl != null && item.imageUrl!.trim().isNotEmpty
-                ? ClipOval(
-                    child: Image.network(
-                      item.imageUrl!,
-                      fit: BoxFit.cover,
-                      errorBuilder: (_, _, _) => Icon(
-                        group.type?.icon ?? Icons.local_laundry_service_rounded,
-                        size: 18,
-                        color: itemColor,
-                      ),
-                    ),
-                  )
-                : Icon(
-                    group.type?.icon ?? Icons.local_laundry_service_rounded,
-                    size: 18,
-                    color: itemColor,
-                  ),
-          ),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              spacing: 3,
-              children: [
-                MainText(
-                  item.name,
-                  fontSize: 14.5,
-                  fontWeight: FontWeight.w700,
-                  color: t.text,
-                ),
-                MainText(
-                  '${formatMoney(item.price)} ${l10n.currency_egp} · ${pricingUnitLabel(context, item.unit)}',
-                  fontSize: 12,
-                  color: t.subText,
-                ),
-              ],
-            ),
-          ),
-          control,
-        ],
-      ),
-    );
-  }
-}
-
-// ═════════════════════════════════════════════════════════════
 // أزرار الكمية
 // ═════════════════════════════════════════════════════════════
 
@@ -1267,122 +1047,353 @@ Future<void> _showQuickRequestSheet(
 }
 
 // ═════════════════════════════════════════════════════════════
-// الأقسام: ملابس / سجاد (الطلب قد يضم النوعين معاً)
+// الخيار الثاني: تفصيل العناصر بأسلوب هادئ، موحّد وسريع (ضغطة واحدة)
 // ═════════════════════════════════════════════════════════════
 
-/// يعرض كل خدمات المغسلة. لو فيها ملابس وسجاد معاً، تُقسَّم تحت عنوانين،
-/// لأن النوع يحدد وسيلة الاستلام المناسبة. ويمكن للعميل اختيار النوعين في طلب واحد.
-class _ServiceSections extends StatelessWidget {
+class _ServiceSections extends StatefulWidget {
   final List<ServiceGroup> groups;
 
   const _ServiceSections({required this.groups});
 
   @override
+  State<_ServiceSections> createState() => _ServiceSectionsState();
+}
+
+class _ServiceSectionsState extends State<_ServiceSections> {
+  int _selectedIndex = 0;
+
+  @override
   Widget build(BuildContext context) {
-    final kinds = OrderKind.values
-        .where((k) => groups.any((g) => g.kind == k))
-        .toList();
-    final showHeaders = kinds.length > 1;
+    final groups = widget.groups;
+    if (groups.isEmpty) return const SizedBox.shrink();
+
+    final safeIndex = _selectedIndex.clamp(0, groups.length - 1);
+    final activeGroup = groups[safeIndex];
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       spacing: 14,
       children: [
-        for (final k in kinds) ...[
-          if (showHeaders) _KindHeader(kind: k),
-          for (final g in groups)
-            if (g.kind == k) _GroupCard(group: g),
-        ],
-      ],
-    );
-  }
-}
+        // 1. شريط تبويبات هادئ وموحّد اللون للتنقل السريع بين الخدمات
+        SizedBox(
+          height: 46,
+          child: ListView.separated(
+            scrollDirection: Axis.horizontal,
+            clipBehavior: Clip.none,
+            itemCount: groups.length,
+            separatorBuilder: (_, _) => const SizedBox(width: 8),
+            itemBuilder: (context, index) {
+              return _DetailedGroupTab(
+                group: groups[index],
+                selected: index == safeIndex,
+                onTap: () => setState(() => _selectedIndex = index),
+              );
+            },
+          ),
+        ),
 
-class _KindHeader extends StatelessWidget {
-  final OrderKind kind;
-
-  const _KindHeader({required this.kind});
-
-  @override
-  Widget build(BuildContext context) {
-    final t = LavelleTheme.of(context);
-
-    return Row(
-      spacing: 10,
-      children: [
-        LavelleIconBadge(icon: orderKindIcon(kind), size: 34),
-        MainText(
-          orderKindLabel(context, kind),
-          fontSize: 17,
-          fontWeight: FontWeight.w800,
-          color: t.accent,
+        // 2. بطاقة واحدة نظيفة وهادئة تضم أصناف الفئة المختارة بدون تكرار
+        AnimatedSwitcher(
+          duration: const Duration(milliseconds: 220),
+          switchInCurve: Curves.easeOutCubic,
+          switchOutCurve: Curves.easeInCubic,
+          child: _DetailedGroupStage(
+            key: ValueKey('det_${activeGroup.id}_$safeIndex'),
+            group: activeGroup,
+          ),
         ),
       ],
     );
   }
 }
 
-// ═════════════════════════════════════════════════════════════
-// قطعة بكي: تعليق أو تطبيق لكل قطعة
-// ═════════════════════════════════════════════════════════════
-
-class _FinishItemRow extends StatelessWidget {
+class _DetailedGroupTab extends StatelessWidget {
   final ServiceGroup group;
-  final PriceItem item;
-  final Color color;
+  final bool selected;
+  final VoidCallback onTap;
 
-  const _FinishItemRow({
+  const _DetailedGroupTab({
     required this.group,
-    required this.item,
-    required this.color,
+    required this.selected,
+    required this.onTap,
   });
 
   @override
   Widget build(BuildContext context) {
     final t = LavelleTheme.of(context);
-    final l10n = context.l10n;
-    final def = item.defaultFinish;
-    final order = def == GarmentFinish.folded
-        ? const [GarmentFinish.folded, GarmentFinish.hanging]
-        : const [GarmentFinish.hanging, GarmentFinish.folded];
+    final icon = group.type?.icon ?? Icons.local_laundry_service_rounded;
+    final selectedCount = context.select<OrderDraftCubit, int>(
+      (c) => c.state.lines.values.where((l) => l.groupId == group.id).length,
+    );
+    final radius = BorderRadius.circular(23);
 
-    return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 10),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        spacing: 10,
-        children: [
-          Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            spacing: 3,
-            children: [
-              MainText(
-                item.name,
-                fontSize: 14.5,
-                fontWeight: FontWeight.w700,
-                color: t.text,
-              ),
-              MainText(
-                '${formatMoney(item.price)} ${l10n.currency_egp} · ${pricingUnitLabel(context, item.unit)}',
-                fontSize: 12,
-                color: t.subText,
-              ),
-            ],
+    return Material(
+      color: Colors.transparent,
+      borderRadius: radius,
+      child: InkWell(
+        borderRadius: radius,
+        onTap: onTap,
+        child: AnimatedContainer(
+          duration: const Duration(milliseconds: 200),
+          curve: Curves.easeOutCubic,
+          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
+          decoration: BoxDecoration(
+            borderRadius: radius,
+            gradient: selected ? LavelleGradients.primary : null,
+            color: selected ? null : t.card,
+            border: Border.all(
+              color: selected ? Colors.transparent : t.border,
+            ),
+            boxShadow: selected
+                ? [
+                    BoxShadow(
+                      color: MyColors.primaryColor.withValues(alpha: 0.24),
+                      blurRadius: 10,
+                      offset: const Offset(0, 4),
+                    ),
+                  ]
+                : null,
           ),
-          Row(
-            spacing: 10,
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            spacing: 7,
             children: [
-              for (final f in order)
-                Expanded(
-                  child: _FinishCounter(
-                    group: group,
-                    item: item,
-                    finish: f,
-                    isDefault: f == def,
-                    color: color,
+              Icon(
+                icon,
+                size: 16,
+                color: selected ? Colors.white : t.accent,
+              ),
+              MainText(
+                group.name,
+                fontSize: 13,
+                fontWeight: selected ? FontWeight.w800 : FontWeight.w700,
+                color: selected ? Colors.white : t.text,
+              ),
+              if (selectedCount > 0)
+                Container(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 6.5,
+                    vertical: 1.5,
+                  ),
+                  decoration: BoxDecoration(
+                    color: selected
+                        ? Colors.white.withValues(alpha: 0.24)
+                        : t.accent,
+                    borderRadius: BorderRadius.circular(10),
+                  ),
+                  child: MainText(
+                    '$selectedCount',
+                    fontSize: 11,
+                    fontWeight: FontWeight.w800,
+                    color: Colors.white,
                   ),
                 ),
             ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _DetailedGroupStage extends StatelessWidget {
+  final ServiceGroup group;
+
+  const _DetailedGroupStage({super.key, required this.group});
+
+  @override
+  Widget build(BuildContext context) {
+    final t = LavelleTheme.of(context);
+
+    return LavelleCard(
+      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 6),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          for (var i = 0; i < group.items.length; i++) ...[
+            if (i > 0) Divider(height: 1, color: t.border.withValues(alpha: 0.6)),
+            _DetailedCleanItemRow(group: group, item: group.items[i]),
+          ],
+        ],
+      ),
+    );
+  }
+}
+
+class _DetailedCleanItemRow extends StatelessWidget {
+  final ServiceGroup group;
+  final PriceItem item;
+
+  const _DetailedCleanItemRow({required this.group, required this.item});
+
+  @override
+  Widget build(BuildContext context) {
+    final t = LavelleTheme.of(context);
+    final l10n = context.l10n;
+    final cubit = context.read<OrderDraftCubit>();
+    final hasFinish = group.hasFinishChoice && item.unit == PricingUnit.piece;
+    final defaultFinish = item.defaultFinish ?? GarmentFinish.hanging;
+
+    final double hangingQty = context.select<OrderDraftCubit, double>(
+      (c) => hasFinish
+          ? c.state.quantityOf(
+              OrderDraftCubit.keyOf(group, item, GarmentFinish.hanging),
+            )
+          : 0,
+    );
+    final double foldedQty = context.select<OrderDraftCubit, double>(
+      (c) => hasFinish
+          ? c.state.quantityOf(
+              OrderDraftCubit.keyOf(group, item, GarmentFinish.folded),
+            )
+          : 0,
+    );
+    final double plainQty = context.select<OrderDraftCubit, double>(
+      (c) => !hasFinish
+          ? c.state.quantityOf(OrderDraftCubit.keyOf(group, item))
+          : 0,
+    );
+
+    final totalQty = hasFinish ? (hangingQty + foldedQty) : plainQty;
+    final isSelected = totalQty > 0;
+
+    // عند الضغط السريع على (+) لقطعة بكي، نضيف مباشرة بالخيار الافتراضي
+    void quickAddFinish() =>
+        cubit.increment(group, item, finish: defaultFinish);
+
+    void openMeasure() => showMeasureSheet(
+      context,
+      item: item,
+      initial: plainQty,
+      onSave: (v) => cubit.setQuantity(group, item, v),
+    );
+
+    final Widget primaryControl;
+    if (!hasFinish && item.unit != PricingUnit.piece) {
+      primaryControl = plainQty == 0
+          ? _AddButton(onTap: openMeasure)
+          : _MeasureChip(
+              label: quantityLabel(context, item.unit, plainQty),
+              onTap: openMeasure,
+            );
+    } else if (!isSelected) {
+      primaryControl = _AddButton(
+        onTap: hasFinish ? quickAddFinish : () => cubit.increment(group, item),
+      );
+    } else if (!hasFinish) {
+      primaryControl = _Stepper(
+        quantity: plainQty.round(),
+        onIncrement: () => cubit.increment(group, item),
+        onDecrement: () => cubit.decrement(group, item),
+      );
+    } else {
+      // في حالة وجود كي، يظهر عداد سريع للنوع النشط أو الإجمالي
+      final activeFinish = hangingQty > 0 && foldedQty == 0
+          ? GarmentFinish.hanging
+          : (foldedQty > 0 && hangingQty == 0 ? GarmentFinish.folded : null);
+
+      primaryControl = activeFinish != null
+          ? _Stepper(
+              quantity: totalQty.round(),
+              onIncrement: () =>
+                  cubit.increment(group, item, finish: activeFinish),
+              onDecrement: () =>
+                  cubit.decrement(group, item, finish: activeFinish),
+            )
+          : Container(
+              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+              decoration: BoxDecoration(
+                color: t.accent.withValues(alpha: 0.10),
+                borderRadius: BorderRadius.circular(18),
+              ),
+              child: MainText(
+                '${totalQty.round()}',
+                fontSize: 14,
+                fontWeight: FontWeight.w800,
+                color: t.accent,
+              ),
+            );
+    }
+
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: 12),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Row(
+            spacing: 12,
+            children: [
+              Container(
+                width: 44,
+                height: 44,
+                padding: const EdgeInsets.all(5),
+                decoration: BoxDecoration(
+                  color: t.accent.withValues(alpha: isSelected ? 0.12 : 0.06),
+                  borderRadius: BorderRadius.circular(13),
+                ),
+                child: item.imageUrl != null &&
+                        item.imageUrl!.trim().isNotEmpty
+                    ? ClipRRect(
+                        borderRadius: BorderRadius.circular(9),
+                        child: Image.network(
+                          item.imageUrl!,
+                          fit: BoxFit.cover,
+                          errorBuilder: (_, _, _) => Icon(
+                            group.type?.icon ??
+                                Icons.local_laundry_service_rounded,
+                            size: 20,
+                            color: t.accent,
+                          ),
+                        ),
+                      )
+                    : Icon(
+                        group.type?.icon ?? Icons.local_laundry_service_rounded,
+                        size: 20,
+                        color: t.accent,
+                      ),
+              ),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  spacing: 2,
+                  children: [
+                    MainText(
+                      item.name,
+                      fontSize: 14.5,
+                      fontWeight: FontWeight.w800,
+                      color: t.text,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                    ),
+                    MainText(
+                      '${formatMoney(item.price)} ${l10n.currency_egp} · ${pricingUnitLabel(context, item.unit)}',
+                      fontSize: 12,
+                      color: isSelected ? t.accent : t.subText,
+                      fontWeight: isSelected ? FontWeight.w700 : FontWeight.w500,
+                    ),
+                  ],
+                ),
+              ),
+              primaryControl,
+            ],
+          ),
+
+          // شريط اختيار التعليق/الطي يظهر فقط عند إضافة الصنف لمنع التكرار والازدحام
+          AnimatedSize(
+            duration: const Duration(milliseconds: 220),
+            curve: Curves.easeOutCubic,
+            alignment: Alignment.topCenter,
+            child: (hasFinish && isSelected)
+                ? Padding(
+                    padding: const EdgeInsets.only(top: 10),
+                    child: _ContextualFinishBar(
+                      group: group,
+                      item: item,
+                      hangingQty: hangingQty,
+                      foldedQty: foldedQty,
+                    ),
+                  )
+                : const SizedBox(width: double.infinity),
           ),
         ],
       ),
@@ -1390,79 +1401,104 @@ class _FinishItemRow extends StatelessWidget {
   }
 }
 
-class _FinishCounter extends StatelessWidget {
+class _ContextualFinishBar extends StatelessWidget {
   final ServiceGroup group;
   final PriceItem item;
-  final GarmentFinish finish;
-  final bool isDefault;
-  final Color color;
+  final double hangingQty;
+  final double foldedQty;
 
-  const _FinishCounter({
+  const _ContextualFinishBar({
     required this.group,
     required this.item,
-    required this.finish,
-    required this.isDefault,
-    required this.color,
+    required this.hangingQty,
+    required this.foldedQty,
   });
 
   @override
   Widget build(BuildContext context) {
     final t = LavelleTheme.of(context);
     final cubit = context.read<OrderDraftCubit>();
-    final key = OrderDraftCubit.keyOf(group, item, finish);
-    final qty = context.select<OrderDraftCubit, double>(
-      (c) => c.state.quantityOf(key),
-    );
-    final active = qty > 0;
+    final order = item.defaultFinish == GarmentFinish.folded
+        ? const [GarmentFinish.folded, GarmentFinish.hanging]
+        : const [GarmentFinish.hanging, GarmentFinish.folded];
 
-    return AnimatedContainer(
-      duration: const Duration(milliseconds: 200),
-      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+    double qtyFor(GarmentFinish f) =>
+        f == GarmentFinish.hanging ? hangingQty : foldedQty;
+
+    return Container(
+      padding: const EdgeInsets.all(4),
       decoration: BoxDecoration(
-        color: color.withValues(alpha: active ? 0.12 : 0.04),
+        color: t.accent.withValues(alpha: 0.05),
         borderRadius: BorderRadius.circular(14),
-        border: Border.all(
-          color: color.withValues(alpha: active ? 0.5 : 0.18),
-        ),
       ),
-      child: Column(
-        spacing: 8,
+      child: Row(
+        spacing: 6,
         children: [
-          Align(
-            alignment: AlignmentDirectional.centerStart,
-            child: Wrap(
-              spacing: 6,
-              runSpacing: 4,
-              crossAxisAlignment: WrapCrossAlignment.center,
-              children: [
-                Icon(garmentFinishIcon(finish), size: 18, color: color),
-                MainText(
-                  garmentFinishLabel(context, finish),
-                  fontSize: 13,
-                  fontWeight: FontWeight.w700,
-                  color: t.text,
-                ),
-                if (isDefault)
-                  MainText(
-                    context.l10n.finish_default,
-                    fontSize: 10.5,
-                    fontWeight: FontWeight.w600,
-                    color: t.subText,
-                  ),
-              ],
+          for (final f in order)
+            Expanded(
+              child: Builder(
+                builder: (context) {
+                  final q = qtyFor(f).round();
+                  final active = q > 0;
+                  return InkWell(
+                    borderRadius: BorderRadius.circular(11),
+                    onTap: () {
+                      // إذا كان الآخر فقط مفعلاً، نحول الكمية للخيار الجديد بضغطة واحدة
+                      final other = f == GarmentFinish.hanging
+                          ? GarmentFinish.folded
+                          : GarmentFinish.hanging;
+                      final otherQ = qtyFor(other);
+                      if (!active && otherQ > 0) {
+                        cubit.setQuantity(group, item, 0, finish: other);
+                        cubit.setQuantity(group, item, otherQ, finish: f);
+                      } else {
+                        cubit.increment(group, item, finish: f);
+                      }
+                    },
+                    child: AnimatedContainer(
+                      duration: const Duration(milliseconds: 180),
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 10,
+                        vertical: 7,
+                      ),
+                      decoration: BoxDecoration(
+                        borderRadius: BorderRadius.circular(11),
+                        color: active ? t.card : Colors.transparent,
+                        border: Border.all(
+                          color: active
+                              ? t.accent.withValues(alpha: 0.35)
+                              : Colors.transparent,
+                        ),
+                      ),
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        spacing: 5,
+                        children: [
+                          Icon(
+                            garmentFinishIcon(f),
+                            size: 15,
+                            color: active ? t.accent : t.subText,
+                          ),
+                          Flexible(
+                            child: MainText(
+                              active
+                                  ? '${garmentFinishLabel(context, f)} ($q)'
+                                  : garmentFinishLabel(context, f),
+                              fontSize: 12,
+                              fontWeight:
+                                  active ? FontWeight.w800 : FontWeight.w600,
+                              color: active ? t.accent : t.subText,
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  );
+                },
+              ),
             ),
-          ),
-          qty == 0
-              ? _AddButton(
-                  onTap: () => cubit.increment(group, item, finish: finish),
-                )
-              : _Stepper(
-                  quantity: qty.round(),
-                  onIncrement: () =>
-                      cubit.increment(group, item, finish: finish),
-                  onDecrement: () =>
-                      cubit.decrement(group, item, finish: finish),
-                ),
         ],
       ),
     );
