@@ -795,9 +795,6 @@ class AppLocalizationsFr extends AppLocalizations {
   String get number_of_sessions => 'Nombre de séances';
 
   @override
-  String get ok => 'D\'accord';
-
-  @override
   String get open_location => 'Ouvrir l\'emplacement';
 
   @override
@@ -2030,53 +2027,94 @@ class AppLocalizationsFr extends AppLocalizations {
   String get order_cancelled_info => 'Cette commande a été annulée';
 
   @override
-  String get tracking_hint_cancel_window =>
-      'Vous pouvez annuler votre commande avant sa réception par la blanchisserie';
-
-  @override
-  String get tracking_hint_driver_arriving =>
-      'Le livreur est en route pour récupérer votre commande';
-
-  @override
-  String get tracking_hint_driver_returning =>
-      'Le livreur est en route avec votre commande';
-
-  @override
-  String get tracking_hint_delivered =>
-      'Votre commande a été livrée, veuillez confirmer la réception';
+  String get tracking_next_step => 'Étape suivante';
 
   @override
   String get tracking_awaiting_you => 'En attente de votre confirmation';
 
   @override
-  String get tracking_next_step => 'Étape suivante';
+  String get tracking_hint_cancel_window =>
+      'Vous pouvez annuler la commande avant l\'arrivée du livreur';
 
   @override
-  String get tracking_auto_refresh => 'Mise à jour automatique';
+  String get tracking_hint_driver_arriving =>
+      'Préparez votre commande et restez joignable pour le livreur';
 
   @override
-  String get cancel_not_allowed => 'Cette commande ne peut plus être annulée';
+  String get tracking_hint_driver_returning =>
+      'Le livreur arrive avec votre commande, soyez disponible';
+
+  @override
+  String get tracking_hint_delivered =>
+      'Vérifiez votre commande puis confirmez la réception';
+
+  @override
+  String get tracking_auto_refresh => 'Le statut se met à jour automatiquement';
+
+  @override
+  String get cancel_order_message =>
+      'Votre commande sera annulée et aucun livreur ne viendra la récupérer. Cette action est irréversible.';
+
+  @override
+  String get confirm_cancel => 'Confirmer l\'annulation';
+
+  @override
+  String get keep_order => 'Garder ma commande';
+
+  @override
+  String get cancelling_order => 'Annulation de la commande…';
+
+  @override
+  String get order_cancelled_success => 'Votre commande a été annulée';
 
   @override
   String get cancel_failed =>
       'Impossible d\'annuler la commande, veuillez réessayer';
 
   @override
-  String get cancelling_order => 'Annulation de votre commande...';
+  String get cancel_not_allowed => 'Cette commande ne peut plus être annulée';
 
   @override
-  String get order_cancelled_success => 'Commande annulée avec succès';
-
-  @override
-  String get cancel_order_message =>
-      'Voulez-vous vraiment annuler cette commande ?';
-
-  @override
-  String get confirm_cancel => 'Oui, annuler';
-
-  @override
-  String get keep_order => 'Garder la commande';
+  String get ok => 'D\'accord';
 
   @override
   String get close => 'Fermer';
+
+  @override
+  String get confirm_delivery_question =>
+      'Avez-vous reçu votre commande complète ?';
+
+  @override
+  String get confirm_delivery_note =>
+      'Vérifiez les articles ci-dessous puis confirmez la réception. Une fois confirmée, la commande est considérée comme terminée.';
+
+  @override
+  String get confirm_failed =>
+      'Impossible de confirmer la réception, veuillez réessayer';
+
+  @override
+  String get order_completed_title => 'Votre commande est terminée !';
+
+  @override
+  String get order_completed_message =>
+      'Merci d\'avoir utilisé Lavelle. Nous espérons que vous êtes satisfait du service.';
+
+  @override
+  String get back_to_orders => 'Retour à mes commandes';
+
+  @override
+  String get payment_section => 'Paiement';
+
+  @override
+  String get payment_status_pending => 'Paiement en attente';
+
+  @override
+  String get payment_status_paid => 'Payé';
+
+  @override
+  String get amount_due => 'Montant dû';
+
+  @override
+  String get payment_pending_hint =>
+      'Le mode de paiement est défini à la livraison';
 }

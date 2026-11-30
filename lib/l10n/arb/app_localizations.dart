@@ -1570,12 +1570,6 @@ abstract class AppLocalizations {
   /// **'Number of Sessions'**
   String get number_of_sessions;
 
-  /// No description provided for @ok.
-  ///
-  /// In en, this message translates to:
-  /// **'OK'**
-  String get ok;
-
   /// No description provided for @open_location.
   ///
   /// In en, this message translates to:
@@ -3868,29 +3862,11 @@ abstract class AppLocalizations {
   /// **'This order was cancelled'**
   String get order_cancelled_info;
 
-  /// No description provided for @tracking_hint_cancel_window.
+  /// No description provided for @tracking_next_step.
   ///
   /// In en, this message translates to:
-  /// **'You can cancel your order before the laundry receives it'**
-  String get tracking_hint_cancel_window;
-
-  /// No description provided for @tracking_hint_driver_arriving.
-  ///
-  /// In en, this message translates to:
-  /// **'The driver is on the way to pick up your order'**
-  String get tracking_hint_driver_arriving;
-
-  /// No description provided for @tracking_hint_driver_returning.
-  ///
-  /// In en, this message translates to:
-  /// **'The driver is on the way back with your order'**
-  String get tracking_hint_driver_returning;
-
-  /// No description provided for @tracking_hint_delivered.
-  ///
-  /// In en, this message translates to:
-  /// **'Your order has been delivered, please confirm receipt'**
-  String get tracking_hint_delivered;
+  /// **'Next step'**
+  String get tracking_next_step;
 
   /// No description provided for @tracking_awaiting_you.
   ///
@@ -3898,29 +3874,53 @@ abstract class AppLocalizations {
   /// **'Awaiting your confirmation'**
   String get tracking_awaiting_you;
 
-  /// No description provided for @tracking_next_step.
+  /// No description provided for @tracking_hint_cancel_window.
   ///
   /// In en, this message translates to:
-  /// **'Next step'**
-  String get tracking_next_step;
+  /// **'You can cancel the order before the driver arrives'**
+  String get tracking_hint_cancel_window;
+
+  /// No description provided for @tracking_hint_driver_arriving.
+  ///
+  /// In en, this message translates to:
+  /// **'Get your order ready and stay reachable for the driver'**
+  String get tracking_hint_driver_arriving;
+
+  /// No description provided for @tracking_hint_driver_returning.
+  ///
+  /// In en, this message translates to:
+  /// **'The driver is on the way with your order, please be available'**
+  String get tracking_hint_driver_returning;
+
+  /// No description provided for @tracking_hint_delivered.
+  ///
+  /// In en, this message translates to:
+  /// **'Check your order, then confirm receipt'**
+  String get tracking_hint_delivered;
 
   /// No description provided for @tracking_auto_refresh.
   ///
   /// In en, this message translates to:
-  /// **'Updates automatically'**
+  /// **'Status updates automatically'**
   String get tracking_auto_refresh;
 
-  /// No description provided for @cancel_not_allowed.
+  /// No description provided for @cancel_order_message.
   ///
   /// In en, this message translates to:
-  /// **'This order can no longer be cancelled'**
-  String get cancel_not_allowed;
+  /// **'Your order will be cancelled and no driver will be sent to collect it. This can\'t be undone.'**
+  String get cancel_order_message;
 
-  /// No description provided for @cancel_failed.
+  /// No description provided for @confirm_cancel.
   ///
   /// In en, this message translates to:
-  /// **'Could not cancel the order, please try again'**
-  String get cancel_failed;
+  /// **'Confirm cancellation'**
+  String get confirm_cancel;
+
+  /// No description provided for @keep_order.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep my order'**
+  String get keep_order;
 
   /// No description provided for @cancelling_order.
   ///
@@ -3931,32 +3931,98 @@ abstract class AppLocalizations {
   /// No description provided for @order_cancelled_success.
   ///
   /// In en, this message translates to:
-  /// **'Order cancelled successfully'**
+  /// **'Your order was cancelled'**
   String get order_cancelled_success;
 
-  /// No description provided for @cancel_order_message.
+  /// No description provided for @cancel_failed.
   ///
   /// In en, this message translates to:
-  /// **'Are you sure you want to cancel this order?'**
-  String get cancel_order_message;
+  /// **'Couldn\'t cancel the order, please try again'**
+  String get cancel_failed;
 
-  /// No description provided for @confirm_cancel.
+  /// No description provided for @cancel_not_allowed.
   ///
   /// In en, this message translates to:
-  /// **'Yes, cancel order'**
-  String get confirm_cancel;
+  /// **'This order can no longer be cancelled'**
+  String get cancel_not_allowed;
 
-  /// No description provided for @keep_order.
+  /// No description provided for @ok.
   ///
   /// In en, this message translates to:
-  /// **'Keep order'**
-  String get keep_order;
+  /// **'OK'**
+  String get ok;
 
   /// No description provided for @close.
   ///
   /// In en, this message translates to:
   /// **'Close'**
   String get close;
+
+  /// No description provided for @confirm_delivery_question.
+  ///
+  /// In en, this message translates to:
+  /// **'Did you receive your full order?'**
+  String get confirm_delivery_question;
+
+  /// No description provided for @confirm_delivery_note.
+  ///
+  /// In en, this message translates to:
+  /// **'Review the items below, then confirm receipt. Once confirmed, the order is marked as completed.'**
+  String get confirm_delivery_note;
+
+  /// No description provided for @confirm_failed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t confirm receipt, please try again'**
+  String get confirm_failed;
+
+  /// No description provided for @order_completed_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Your order is complete!'**
+  String get order_completed_title;
+
+  /// No description provided for @order_completed_message.
+  ///
+  /// In en, this message translates to:
+  /// **'Thank you for using Lavelle. We hope you\'re happy with the service.'**
+  String get order_completed_message;
+
+  /// No description provided for @back_to_orders.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to my orders'**
+  String get back_to_orders;
+
+  /// No description provided for @payment_section.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment'**
+  String get payment_section;
+
+  /// No description provided for @payment_status_pending.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment pending'**
+  String get payment_status_pending;
+
+  /// No description provided for @payment_status_paid.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid'**
+  String get payment_status_paid;
+
+  /// No description provided for @amount_due.
+  ///
+  /// In en, this message translates to:
+  /// **'Amount due'**
+  String get amount_due;
+
+  /// No description provided for @payment_pending_hint.
+  ///
+  /// In en, this message translates to:
+  /// **'The payment method is set at delivery'**
+  String get payment_pending_hint;
 }
 
 class _AppLocalizationsDelegate

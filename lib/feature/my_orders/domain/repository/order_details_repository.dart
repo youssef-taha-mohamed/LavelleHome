@@ -183,6 +183,7 @@ class MockOrderDetailsRepository implements OrderDetailsRepository {
           deliveryFee: 30,
           pickupAddress: _madinaty,
           contactPhone: '01000000000',
+          paymentStatus: PaymentStatus.pending,
         );
       case 'o5': // مكتمل ومُقيَّم، فيه خصم
         return OrderDetails(
@@ -195,6 +196,7 @@ class MockOrderDetailsRepository implements OrderDetailsRepository {
           deliveryFee: 30,
           pickupAddress: _madinaty,
           contactPhone: '01000000000',
+          paymentStatus: PaymentStatus.paid,
           isRated: true,
         );
       default: // o6: ملغي
@@ -222,6 +224,7 @@ class MockOrderDetailsRepository implements OrderDetailsRepository {
           deliveryFee: 30,
           pickupAddress: _madinaty,
           contactPhone: '01000000000',
+          paymentStatus: PaymentStatus.paid,
           cancelReason: 'تم الإلغاء بناءً على طلبك',
         );
     }

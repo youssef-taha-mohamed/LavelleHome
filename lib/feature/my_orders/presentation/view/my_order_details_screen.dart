@@ -10,6 +10,7 @@ import '../../data/module/my_order_details.dart';
 import '../../data/module/order_summary.dart';
 import '../../domain/repository/order_details_repository.dart';
 import '../cubits/details/order_details_cubit.dart';
+import 'delivery_confirmation_screen.dart';
 import 'order_status.dart';
 import 'order_tracking_screen.dart';
 import 'widgets/cancel_order_sheet.dart';
@@ -396,9 +397,7 @@ class _OrderJourneyBar extends StatelessWidget {
                 margin: const EdgeInsets.symmetric(horizontal: 4),
                 decoration: BoxDecoration(
                   borderRadius: BorderRadius.circular(3),
-                  color: i < activeStep
-                      ? color
-                      : color.withValues(alpha: 0.16),
+                  color: i < activeStep ? color : color.withValues(alpha: 0.16),
                 ),
               ),
             ),
@@ -570,11 +569,7 @@ class _LaundryRow extends StatelessWidget {
               color: t.accent.withValues(alpha: 0.10),
               shape: BoxShape.circle,
             ),
-            child: Icon(
-              Icons.arrow_forward_rounded,
-              size: 15,
-              color: t.accent,
-            ),
+            child: Icon(Icons.arrow_forward_rounded, size: 15, color: t.accent),
           ),
         ],
       ),
@@ -827,8 +822,7 @@ class _ActionBar extends StatelessWidget {
     if (s.needsCustomerAction) {
       label = l10n.confirm_delivery;
       icon = Icons.where_to_vote_outlined;
-      // TODO(خطوة 14): افتح تأكيد الاستلام
-      onTap = () => _comingSoon(context, 'Step 14 · Delivery confirmation');
+      onTap = () => openDeliveryConfirmation(context, order: summary);
     } else if (s.bucket == OrdersBucket.active) {
       label = l10n.track_order;
       icon = Icons.timeline_rounded;

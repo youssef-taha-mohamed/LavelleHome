@@ -5,6 +5,7 @@ import '../../data/module/order_summary.dart';
 import '../../data/module/order_tracking.dart';
 import '../../domain/repository/order_tracking_repository.dart';
 import '../cubits/tracking/order_tracking_cubit.dart';
+import 'delivery_confirmation_screen.dart';
 import 'order_status.dart';
 import 'widgets/cancel_order_sheet.dart';
 import 'widgets/driver_card.dart';
@@ -37,13 +38,6 @@ class OrderTrackingScreen extends StatelessWidget {
     );
   }
 }
-
-void _comingSoon(BuildContext context, String step) {
-  ScaffoldMessenger.of(
-    context,
-  ).showSnackBar(SnackBar(content: Text('$step — next step')));
-}
-
 class _TrackingView extends StatefulWidget {
   const _TrackingView();
 
@@ -576,9 +570,7 @@ class _ConfirmBar extends StatelessWidget {
           child: LavelleButton(
             title: l10n.confirm_delivery,
             icon: Icons.where_to_vote_outlined,
-            // TODO(خطوة 14): افتح تأكيد الاستلام
-            onTap: () =>
-                _comingSoon(context, 'Step 14 · Delivery confirmation'),
+            onTap: () => openDeliveryConfirmation(context, order: summary),
           ),
         ),
       ),

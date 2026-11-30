@@ -784,9 +784,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get number_of_sessions => 'Number of Sessions';
 
   @override
-  String get ok => 'حسناً';
-
-  @override
   String get open_location => 'فتح الموقع';
 
   @override
@@ -1981,49 +1978,89 @@ class AppLocalizationsAr extends AppLocalizations {
   String get order_cancelled_info => 'تم إلغاء هذا الطلب';
 
   @override
-  String get tracking_hint_cancel_window =>
-      'يمكنك إلغاء الطلب قبل استلام المغسلة له';
-
-  @override
-  String get tracking_hint_driver_arriving => 'المندوب في الطريق لاستلام طلبك';
-
-  @override
-  String get tracking_hint_driver_returning => 'المندوب في الطريق لتسليم طلبك';
-
-  @override
-  String get tracking_hint_delivered => 'تم تسليم طلبك، يرجى تأكيد الاستلام';
+  String get tracking_next_step => 'الخطوة التالية';
 
   @override
   String get tracking_awaiting_you => 'بانتظار تأكيدك';
 
   @override
-  String get tracking_next_step => 'الخطوة التالية';
+  String get tracking_hint_cancel_window =>
+      'يمكنك إلغاء الطلب قبل وصول المندوب';
 
   @override
-  String get tracking_auto_refresh => 'يتم التحديث تلقائياً';
+  String get tracking_hint_driver_arriving =>
+      'جهّز طلبك وكن متاحاً للرد على المندوب';
 
   @override
-  String get cancel_not_allowed => 'لا يمكن إلغاء هذا الطلب في هذه المرحلة';
+  String get tracking_hint_driver_returning =>
+      'المندوب في الطريق إليك بطلبك، كن متاحاً للاستلام';
 
   @override
-  String get cancel_failed => 'تعذر إلغاء الطلب، يرجى المحاولة مرة أخرى';
+  String get tracking_hint_delivered => 'راجع طلبك ثم أكّد الاستلام';
 
   @override
-  String get cancelling_order => 'جاري إلغاء الطلب...';
-
-  @override
-  String get order_cancelled_success => 'تم إلغاء الطلب بنجاح';
+  String get tracking_auto_refresh => 'تتحدث الحالة تلقائياً';
 
   @override
   String get cancel_order_message =>
-      'هل أنت متأكد من رغبتك في إلغاء هذا الطلب؟';
+      'سيتم إلغاء طلبك ولن يتم إرسال مندوب لاستلامه. لا يمكن التراجع عن الإلغاء.';
 
   @override
-  String get confirm_cancel => 'نعم، إلغاء الطلب';
+  String get confirm_cancel => 'تأكيد الإلغاء';
 
   @override
   String get keep_order => 'الاحتفاظ بالطلب';
 
   @override
+  String get cancelling_order => 'جاري إلغاء الطلب...';
+
+  @override
+  String get order_cancelled_success => 'تم إلغاء طلبك';
+
+  @override
+  String get cancel_failed => 'تعذّر إلغاء الطلب، حاول مرة أخرى';
+
+  @override
+  String get cancel_not_allowed => 'لم يعد بالإمكان إلغاء هذا الطلب';
+
+  @override
+  String get ok => 'حسناً';
+
+  @override
   String get close => 'إغلاق';
+
+  @override
+  String get confirm_delivery_question => 'هل استلمت طلبك كاملاً؟';
+
+  @override
+  String get confirm_delivery_note =>
+      'راجع العناصر أدناه ثم أكّد الاستلام. بعد التأكيد يُعتبر الطلب مكتملاً.';
+
+  @override
+  String get confirm_failed => 'تعذّر تأكيد الاستلام، حاول مرة أخرى';
+
+  @override
+  String get order_completed_title => 'اكتمل طلبك!';
+
+  @override
+  String get order_completed_message =>
+      'شكراً لاستخدامك لافيل. نتمنى أن تكون راضياً عن الخدمة.';
+
+  @override
+  String get back_to_orders => 'العودة إلى طلباتي';
+
+  @override
+  String get payment_section => 'الدفع';
+
+  @override
+  String get payment_status_pending => 'قيد الدفع';
+
+  @override
+  String get payment_status_paid => 'تم الدفع';
+
+  @override
+  String get amount_due => 'المبلغ المستحق';
+
+  @override
+  String get payment_pending_hint => 'طريقة الدفع تُحدَّد عند التسليم';
 }

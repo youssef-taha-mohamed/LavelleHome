@@ -1,6 +1,4 @@
 import '../../../laundry/domain/repository/laundry_repository.dart';
-
-/// يرفضه الـ backend لأن الإلغاء لم يعد مسموحاً (مثلاً وصل المندوب)
 class CancellationNotAllowedException implements Exception {
   final String? message;
 
@@ -10,14 +8,23 @@ class CancellationNotAllowedException implements Exception {
 abstract class OrderActionsRepository {
   /// قواعد الإلغاء كلها عند الـ backend. التطبيق يعرض الزر فقط حين canCancel = true.
   Future<void> cancelOrder(String orderId);
+
+  /// تأكيد العميل لاستلام الطلب. بعده يصبح الطلب "مكتمل" (القرار عند الـ backend).
+  Future<void> confirmDelivery(String orderId);
 }
 
 enum CancelScenario { success, rejected, error, noConnection }
 
+enum ConfirmScenario { success, error, noConnection }
+
 class MockOrderActionsRepository implements OrderActionsRepository {
   final CancelScenario scenario;
+  final ConfirmScenario confirmScenario;
 
-  const MockOrderActionsRepository({this.scenario = CancelScenario.success});
+  const MockOrderActionsRepository({
+    this.scenario = CancelScenario.success,
+    this.confirmScenario = ConfirmScenario.success,
+  });
 
   @override
   Future<void> cancelOrder(String orderId) async {
@@ -31,6 +38,20 @@ class MockOrderActionsRepository implements OrderActionsRepository {
       case CancelScenario.noConnection:
         throw const NoConnectionException();
       case CancelScenario.success:
+        return;
+    }
+  }
+
+  @override
+  Future<void> confirmDelivery(String orderId) async {
+    await Future.delayed(const Duration(milliseconds: 900));
+
+    switch (confirmScenario) {
+      case ConfirmScenario.error:
+        throw Exception('mock server error');
+      case ConfirmScenario.noConnection:
+        throw const NoConnectionException();
+      case ConfirmScenario.success:
         return;
     }
   }

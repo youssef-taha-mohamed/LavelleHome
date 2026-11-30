@@ -3,6 +3,7 @@ import '../../../botttom_nav_bar/provider/nav_bar.dart';
 import '../../data/module/order_summary.dart';
 import '../../domain/repository/orders_repository.dart';
 import '../cubits/order/orders_cubit.dart';
+import 'delivery_confirmation_screen.dart';
 import 'my_order_details_screen.dart';
 import 'widgets/order_card.dart';
 
@@ -26,12 +27,6 @@ class MyOrdersScreen extends StatelessWidget {
       child: const _OrdersView(),
     );
   }
-}
-
-void _comingSoon(BuildContext context, String step) {
-  ScaffoldMessenger.of(
-    context,
-  ).showSnackBar(SnackBar(content: Text('$step — next step')));
 }
 
 class _OrdersView extends StatefulWidget {
@@ -298,9 +293,10 @@ class _OrdersBody extends StatelessWidget {
                     // الحالة قد تتغير (إلغاء، تأكيد...) فنحدّث القائمة عند العودة
                     if (context.mounted) cubit.load(silent: true);
                   },
-                  // TODO(خطوة 14): افتح تأكيد الاستلام للطلب o.id
-                  onConfirmDelivery: () =>
-                      _comingSoon(context, 'Step 14 · Delivery confirmation'),
+                  onConfirmDelivery: () async {
+                    await openDeliveryConfirmation(context, order: o);
+                    if (context.mounted) cubit.load(silent: true);
+                  },
                 ),
             ],
           );

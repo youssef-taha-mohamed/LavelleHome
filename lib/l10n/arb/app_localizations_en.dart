@@ -787,9 +787,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get number_of_sessions => 'Number of Sessions';
 
   @override
-  String get ok => 'OK';
-
-  @override
   String get open_location => 'Open Location';
 
   @override
@@ -1998,52 +1995,90 @@ class AppLocalizationsEn extends AppLocalizations {
   String get order_cancelled_info => 'This order was cancelled';
 
   @override
-  String get tracking_hint_cancel_window =>
-      'You can cancel your order before the laundry receives it';
-
-  @override
-  String get tracking_hint_driver_arriving =>
-      'The driver is on the way to pick up your order';
-
-  @override
-  String get tracking_hint_driver_returning =>
-      'The driver is on the way back with your order';
-
-  @override
-  String get tracking_hint_delivered =>
-      'Your order has been delivered, please confirm receipt';
+  String get tracking_next_step => 'Next step';
 
   @override
   String get tracking_awaiting_you => 'Awaiting your confirmation';
 
   @override
-  String get tracking_next_step => 'Next step';
+  String get tracking_hint_cancel_window =>
+      'You can cancel the order before the driver arrives';
 
   @override
-  String get tracking_auto_refresh => 'Updates automatically';
+  String get tracking_hint_driver_arriving =>
+      'Get your order ready and stay reachable for the driver';
 
   @override
-  String get cancel_not_allowed => 'This order can no longer be cancelled';
+  String get tracking_hint_driver_returning =>
+      'The driver is on the way with your order, please be available';
 
   @override
-  String get cancel_failed => 'Could not cancel the order, please try again';
+  String get tracking_hint_delivered =>
+      'Check your order, then confirm receipt';
+
+  @override
+  String get tracking_auto_refresh => 'Status updates automatically';
+
+  @override
+  String get cancel_order_message =>
+      'Your order will be cancelled and no driver will be sent to collect it. This can\'t be undone.';
+
+  @override
+  String get confirm_cancel => 'Confirm cancellation';
+
+  @override
+  String get keep_order => 'Keep my order';
 
   @override
   String get cancelling_order => 'Cancelling your order...';
 
   @override
-  String get order_cancelled_success => 'Order cancelled successfully';
+  String get order_cancelled_success => 'Your order was cancelled';
 
   @override
-  String get cancel_order_message =>
-      'Are you sure you want to cancel this order?';
+  String get cancel_failed => 'Couldn\'t cancel the order, please try again';
 
   @override
-  String get confirm_cancel => 'Yes, cancel order';
+  String get cancel_not_allowed => 'This order can no longer be cancelled';
 
   @override
-  String get keep_order => 'Keep order';
+  String get ok => 'OK';
 
   @override
   String get close => 'Close';
+
+  @override
+  String get confirm_delivery_question => 'Did you receive your full order?';
+
+  @override
+  String get confirm_delivery_note =>
+      'Review the items below, then confirm receipt. Once confirmed, the order is marked as completed.';
+
+  @override
+  String get confirm_failed => 'Couldn\'t confirm receipt, please try again';
+
+  @override
+  String get order_completed_title => 'Your order is complete!';
+
+  @override
+  String get order_completed_message =>
+      'Thank you for using Lavelle. We hope you\'re happy with the service.';
+
+  @override
+  String get back_to_orders => 'Back to my orders';
+
+  @override
+  String get payment_section => 'Payment';
+
+  @override
+  String get payment_status_pending => 'Payment pending';
+
+  @override
+  String get payment_status_paid => 'Paid';
+
+  @override
+  String get amount_due => 'Amount due';
+
+  @override
+  String get payment_pending_hint => 'The payment method is set at delivery';
 }
