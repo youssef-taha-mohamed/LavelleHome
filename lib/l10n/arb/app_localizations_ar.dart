@@ -2063,4 +2063,96 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get payment_pending_hint => 'طريقة الدفع تُحدَّد عند التسليم';
+
+  @override
+  String get rating_question => 'كيف كانت تجربتك؟';
+
+  @override
+  String get rating_label_1 => 'سيئة';
+
+  @override
+  String get rating_label_2 => 'مقبولة';
+
+  @override
+  String get rating_label_3 => 'جيدة';
+
+  @override
+  String get rating_label_4 => 'جيدة جداً';
+
+  @override
+  String get rating_label_5 => 'ممتازة';
+
+  @override
+  String get rating_select_stars => 'اختر عدد النجوم';
+
+  @override
+  String get rating_comment_label => 'أضف تعليقاً (اختياري)';
+
+  @override
+  String get rating_comment_hint => 'شاركنا رأيك في الخدمة';
+
+  @override
+  String get submit_rating => 'إرسال التقييم';
+
+  @override
+  String get rating_failed => 'تعذّر إرسال التقييم، حاول مرة أخرى';
+
+  @override
+  String get rating_thanks_title => 'شكراً لتقييمك!';
+
+  @override
+  String get rating_thanks_message =>
+      'رأيك يساعدنا ويساعد غيرك في اختيار المغسلة المناسبة.';
+
+  @override
+  String get offers_filter_all => 'الكل';
+
+  @override
+  String get offers_filter_platform => 'من لافيل';
+
+  @override
+  String get offers_filter_laundries => 'من المغاسل';
+
+  @override
+  String get subscription_plans_title => 'خطط الاشتراك';
+
+  @override
+  String get subscription_plans_subtitle =>
+      'استعرض خطط الاشتراك التي تقدمها المغاسل';
+
+  @override
+  String get offer_ending_soon => 'ينتهي قريباً';
+
+  @override
+  String get view_plan => 'عرض الخطة';
+
+  @override
+  String get browse_laundries => 'تصفح المغاسل';
+
+  @override
+  String get offers_empty_title => 'لا توجد عروض حالياً';
+
+  @override
+  String get offers_empty_message => 'ترقّب عروضنا القادمة';
+
+  @override
+  String get offers_empty_filtered => 'لا توجد عروض في هذا القسم حالياً';
+
+  @override
+  String get offer_details => 'تفاصيل العرض';
+
+  @override
+  String get offer_laundry_label => 'المغسلة صاحبة العرض';
+
+  @override
+  String get offer_applies_to => 'ينطبق على';
+
+  @override
+  String get offer_all_services => 'كل الخدمات';
+
+  @override
+  String get offer_validity => 'مدة العرض';
+
+  @override
+  String get offer_terms => 'الشروط والأحكام';
 }

@@ -8,6 +8,7 @@ import '../../data/module/order_summary.dart';
 import '../../domain/repository/order_actions_repository.dart';
 import '../../domain/repository/order_details_repository.dart';
 import '../cubits/details/order_details_cubit.dart';
+import 'rating_screen.dart';
 import 'widgets/order_breakdown.dart';
 
 /// يفتح شاشة تأكيد الاستلام. لا يُكمَل الطلب إلا بضغط العميل على "تأكيد الاستلام".
@@ -485,10 +486,7 @@ class _CompletedView extends StatelessWidget {
                 title: l10n.rate_laundry,
                 icon: Icons.star_rounded,
                 variant: LavelleButtonVariant.gold,
-                // TODO(خطوة 15): افتح التقييم لهذا الطلب
-                onTap: () => ScaffoldMessenger.of(context).showSnackBar(
-                  const SnackBar(content: Text('Step 15 · Rating — next step')),
-                ),
+                onTap: () => openRatingScreen(context, order: order),
               ),
               LavelleButton(
                 title: l10n.back_to_orders,

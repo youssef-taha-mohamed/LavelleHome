@@ -6,6 +6,7 @@ import '../../core/utils/styles_link.dart';
 import '../../shared/widgets/shared_widgets.dart';
 import '../laundry/presentation/view/laundry_screen.dart';
 import '../my_orders/presentation/view/my_orders_screen.dart';
+import '../offers/presentation/view/offers_screen.dart';
 import 'provider/nav_bar.dart';
 
 class BottomNavBar extends StatefulWidget {
@@ -42,7 +43,6 @@ class _BottomNavBarState extends State<BottomNavBar> {
     super.dispose();
   }
 
-  /// استبدل كل Placeholder بالشاشة الحقيقية عند الوصول لخطوتها
   Widget _screenFor(int index, BuildContext context) {
     final l10n = context.l10n;
     switch (index) {
@@ -51,12 +51,7 @@ class _BottomNavBarState extends State<BottomNavBar> {
       case NavTab.orders:
         return const MyOrdersScreen();
       case NavTab.offers:
-        // TODO(خطوة 16): return const OffersScreen();
-        return _TabPlaceholder(
-          icon: Icons.local_offer_rounded,
-          title: l10n.nav_offers,
-          note: 'Step 16 · Offers',
-        );
+        return const OffersScreen();
       default:
         // TODO(خطوة 19): return const ProfileScreen();
         return _TabPlaceholder(

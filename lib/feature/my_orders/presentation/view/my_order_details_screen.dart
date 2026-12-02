@@ -13,6 +13,7 @@ import '../cubits/details/order_details_cubit.dart';
 import 'delivery_confirmation_screen.dart';
 import 'order_status.dart';
 import 'order_tracking_screen.dart';
+import 'rating_screen.dart';
 import 'widgets/cancel_order_sheet.dart';
 import 'widgets/order_breakdown.dart';
 import 'widgets/order_items_section.dart';
@@ -44,12 +45,6 @@ class OrderDetailsScreen extends StatelessWidget {
       child: const _DetailsView(),
     );
   }
-}
-
-void _comingSoon(BuildContext context, String step) {
-  ScaffoldMessenger.of(
-    context,
-  ).showSnackBar(SnackBar(content: Text('$step — next step')));
 }
 
 class _DetailsView extends StatelessWidget {
@@ -833,8 +828,7 @@ class _ActionBar extends StatelessWidget {
       label = l10n.rate_laundry;
       icon = Icons.star_rounded;
       variant = LavelleButtonVariant.gold;
-      // TODO(خطوة 15): افتح التقييم
-      onTap = () => _comingSoon(context, 'Step 15 · Rating');
+      onTap = () => openRatingScreen(context, order: summary);
     }
 
     if (label == null) return const SizedBox.shrink();

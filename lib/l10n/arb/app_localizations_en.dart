@@ -2081,4 +2081,96 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get payment_pending_hint => 'The payment method is set at delivery';
+
+  @override
+  String get rating_question => 'How was your experience?';
+
+  @override
+  String get rating_label_1 => 'Poor';
+
+  @override
+  String get rating_label_2 => 'Fair';
+
+  @override
+  String get rating_label_3 => 'Good';
+
+  @override
+  String get rating_label_4 => 'Very good';
+
+  @override
+  String get rating_label_5 => 'Excellent';
+
+  @override
+  String get rating_select_stars => 'Select a star rating';
+
+  @override
+  String get rating_comment_label => 'Add a comment (optional)';
+
+  @override
+  String get rating_comment_hint => 'Tell us what you think of the service';
+
+  @override
+  String get submit_rating => 'Submit rating';
+
+  @override
+  String get rating_failed => 'Couldn\'t submit your rating, please try again';
+
+  @override
+  String get rating_thanks_title => 'Thanks for your rating!';
+
+  @override
+  String get rating_thanks_message =>
+      'Your feedback helps us and others choose the right laundry.';
+
+  @override
+  String get offers_filter_all => 'All';
+
+  @override
+  String get offers_filter_platform => 'From Lavelle';
+
+  @override
+  String get offers_filter_laundries => 'From laundries';
+
+  @override
+  String get subscription_plans_title => 'Subscription plans';
+
+  @override
+  String get subscription_plans_subtitle =>
+      'Browse the subscription plans laundries offer';
+
+  @override
+  String get offer_ending_soon => 'Ending soon';
+
+  @override
+  String get view_plan => 'View plan';
+
+  @override
+  String get browse_laundries => 'Browse laundries';
+
+  @override
+  String get offers_empty_title => 'No offers right now';
+
+  @override
+  String get offers_empty_message => 'Check back soon for new offers';
+
+  @override
+  String get offers_empty_filtered => 'No offers in this section right now';
+
+  @override
+  String get offer_details => 'Offer details';
+
+  @override
+  String get offer_laundry_label => 'Offered by';
+
+  @override
+  String get offer_applies_to => 'Applies to';
+
+  @override
+  String get offer_all_services => 'All services';
+
+  @override
+  String get offer_validity => 'Offer period';
+
+  @override
+  String get offer_terms => 'Terms and conditions';
 }

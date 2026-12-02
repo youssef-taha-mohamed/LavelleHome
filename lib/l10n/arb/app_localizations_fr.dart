@@ -2117,4 +2117,98 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get payment_pending_hint =>
       'Le mode de paiement est défini à la livraison';
+
+  @override
+  String get rating_question => 'Comment était votre expérience ?';
+
+  @override
+  String get rating_label_1 => 'Mauvaise';
+
+  @override
+  String get rating_label_2 => 'Passable';
+
+  @override
+  String get rating_label_3 => 'Bonne';
+
+  @override
+  String get rating_label_4 => 'Très bonne';
+
+  @override
+  String get rating_label_5 => 'Excellente';
+
+  @override
+  String get rating_select_stars => 'Sélectionnez une note';
+
+  @override
+  String get rating_comment_label => 'Ajouter un commentaire (facultatif)';
+
+  @override
+  String get rating_comment_hint => 'Dites-nous ce que vous pensez du service';
+
+  @override
+  String get submit_rating => 'Envoyer l\'évaluation';
+
+  @override
+  String get rating_failed =>
+      'Impossible d\'envoyer votre évaluation, veuillez réessayer';
+
+  @override
+  String get rating_thanks_title => 'Merci pour votre évaluation !';
+
+  @override
+  String get rating_thanks_message =>
+      'Votre avis nous aide, ainsi que d\'autres clients, à choisir la bonne blanchisserie.';
+
+  @override
+  String get offers_filter_all => 'Tout';
+
+  @override
+  String get offers_filter_platform => 'De Lavelle';
+
+  @override
+  String get offers_filter_laundries => 'Des blanchisseries';
+
+  @override
+  String get subscription_plans_title => 'Formules d\'abonnement';
+
+  @override
+  String get subscription_plans_subtitle =>
+      'Découvrez les formules d\'abonnement proposées par les blanchisseries';
+
+  @override
+  String get offer_ending_soon => 'Bientôt terminée';
+
+  @override
+  String get view_plan => 'Voir la formule';
+
+  @override
+  String get browse_laundries => 'Parcourir les blanchisseries';
+
+  @override
+  String get offers_empty_title => 'Aucune offre pour le moment';
+
+  @override
+  String get offers_empty_message => 'Revenez bientôt pour de nouvelles offres';
+
+  @override
+  String get offers_empty_filtered =>
+      'Aucune offre dans cette section pour le moment';
+
+  @override
+  String get offer_details => 'Détails de l\'offre';
+
+  @override
+  String get offer_laundry_label => 'Proposée par';
+
+  @override
+  String get offer_applies_to => 'S\'applique à';
+
+  @override
+  String get offer_all_services => 'Tous les services';
+
+  @override
+  String get offer_validity => 'Période de l\'offre';
+
+  @override
+  String get offer_terms => 'Conditions';
 }

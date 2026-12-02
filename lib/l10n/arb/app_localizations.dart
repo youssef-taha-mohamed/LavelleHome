@@ -4023,6 +4023,186 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The payment method is set at delivery'**
   String get payment_pending_hint;
+
+  /// No description provided for @rating_question.
+  ///
+  /// In en, this message translates to:
+  /// **'How was your experience?'**
+  String get rating_question;
+
+  /// No description provided for @rating_label_1.
+  ///
+  /// In en, this message translates to:
+  /// **'Poor'**
+  String get rating_label_1;
+
+  /// No description provided for @rating_label_2.
+  ///
+  /// In en, this message translates to:
+  /// **'Fair'**
+  String get rating_label_2;
+
+  /// No description provided for @rating_label_3.
+  ///
+  /// In en, this message translates to:
+  /// **'Good'**
+  String get rating_label_3;
+
+  /// No description provided for @rating_label_4.
+  ///
+  /// In en, this message translates to:
+  /// **'Very good'**
+  String get rating_label_4;
+
+  /// No description provided for @rating_label_5.
+  ///
+  /// In en, this message translates to:
+  /// **'Excellent'**
+  String get rating_label_5;
+
+  /// No description provided for @rating_select_stars.
+  ///
+  /// In en, this message translates to:
+  /// **'Select a star rating'**
+  String get rating_select_stars;
+
+  /// No description provided for @rating_comment_label.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a comment (optional)'**
+  String get rating_comment_label;
+
+  /// No description provided for @rating_comment_hint.
+  ///
+  /// In en, this message translates to:
+  /// **'Tell us what you think of the service'**
+  String get rating_comment_hint;
+
+  /// No description provided for @submit_rating.
+  ///
+  /// In en, this message translates to:
+  /// **'Submit rating'**
+  String get submit_rating;
+
+  /// No description provided for @rating_failed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t submit your rating, please try again'**
+  String get rating_failed;
+
+  /// No description provided for @rating_thanks_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Thanks for your rating!'**
+  String get rating_thanks_title;
+
+  /// No description provided for @rating_thanks_message.
+  ///
+  /// In en, this message translates to:
+  /// **'Your feedback helps us and others choose the right laundry.'**
+  String get rating_thanks_message;
+
+  /// No description provided for @offers_filter_all.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get offers_filter_all;
+
+  /// No description provided for @offers_filter_platform.
+  ///
+  /// In en, this message translates to:
+  /// **'From Lavelle'**
+  String get offers_filter_platform;
+
+  /// No description provided for @offers_filter_laundries.
+  ///
+  /// In en, this message translates to:
+  /// **'From laundries'**
+  String get offers_filter_laundries;
+
+  /// No description provided for @subscription_plans_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Subscription plans'**
+  String get subscription_plans_title;
+
+  /// No description provided for @subscription_plans_subtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Browse the subscription plans laundries offer'**
+  String get subscription_plans_subtitle;
+
+  /// No description provided for @offer_ending_soon.
+  ///
+  /// In en, this message translates to:
+  /// **'Ending soon'**
+  String get offer_ending_soon;
+
+  /// No description provided for @view_plan.
+  ///
+  /// In en, this message translates to:
+  /// **'View plan'**
+  String get view_plan;
+
+  /// No description provided for @browse_laundries.
+  ///
+  /// In en, this message translates to:
+  /// **'Browse laundries'**
+  String get browse_laundries;
+
+  /// No description provided for @offers_empty_title.
+  ///
+  /// In en, this message translates to:
+  /// **'No offers right now'**
+  String get offers_empty_title;
+
+  /// No description provided for @offers_empty_message.
+  ///
+  /// In en, this message translates to:
+  /// **'Check back soon for new offers'**
+  String get offers_empty_message;
+
+  /// No description provided for @offers_empty_filtered.
+  ///
+  /// In en, this message translates to:
+  /// **'No offers in this section right now'**
+  String get offers_empty_filtered;
+
+  /// No description provided for @offer_details.
+  ///
+  /// In en, this message translates to:
+  /// **'Offer details'**
+  String get offer_details;
+
+  /// No description provided for @offer_laundry_label.
+  ///
+  /// In en, this message translates to:
+  /// **'Offered by'**
+  String get offer_laundry_label;
+
+  /// No description provided for @offer_applies_to.
+  ///
+  /// In en, this message translates to:
+  /// **'Applies to'**
+  String get offer_applies_to;
+
+  /// No description provided for @offer_all_services.
+  ///
+  /// In en, this message translates to:
+  /// **'All services'**
+  String get offer_all_services;
+
+  /// No description provided for @offer_validity.
+  ///
+  /// In en, this message translates to:
+  /// **'Offer period'**
+  String get offer_validity;
+
+  /// No description provided for @offer_terms.
+  ///
+  /// In en, this message translates to:
+  /// **'Terms and conditions'**
+  String get offer_terms;
 }
 
 class _AppLocalizationsDelegate
