@@ -1,7 +1,4 @@
 import 'package:intl/intl.dart';
-import '../../../../core/style/app_colors.dart';
-import '../../../../l10n/l10n.dart';
-import '../../../../shared/widgets/main_text.dart';
 import '../../../../shared/widgets/shared_widgets.dart';
 import '../../../laundry/data/laundry_details.dart';
 import '../../../laundry/data/module/laundry_model.dart';
