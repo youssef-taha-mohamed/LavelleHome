@@ -1,6 +1,7 @@
 import '../../../../shared/widgets/shared_widgets.dart';
 import '../../../map/presentation/view/laundry_map_screen.dart';
 import '../../../order/presentation/view/service_selection_screen.dart';
+import '../../../subscriptions/presentation/view/subscription_plans_screen.dart';
 import '../../data/laundry_details.dart';
 import '../../data/module/laundry_model.dart';
 import '../../domain/repository/laundry_details_repo.dart';
@@ -45,12 +46,6 @@ class LaundryDetailsScreen extends StatelessWidget {
       child: const _DetailsView(),
     );
   }
-}
-
-void _comingSoon(BuildContext context, String step) {
-  ScaffoldMessenger.of(
-    context,
-  ).showSnackBar(SnackBar(content: Text('$step — next step')));
 }
 
 class _DetailsView extends StatelessWidget {
@@ -219,9 +214,8 @@ class _DetailsBody extends StatelessWidget {
                 title: l10n.offers_title,
                 child: LaundryOffersSection(
                   offers: d.offers,
-                  // TODO(خطوة 18): تفاصيل خطة الاشتراك
                   onOfferTap: (_) =>
-                      _comingSoon(context, 'Step 18 · Subscription plan'),
+                      openSubscriptionPlans(context, laundryId: d.summary.id),
                 ),
               ),
           ],

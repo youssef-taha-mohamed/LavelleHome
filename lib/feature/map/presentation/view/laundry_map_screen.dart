@@ -1,8 +1,3 @@
-import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
-import '../../../../core/style/app_colors.dart';
-import '../../../../l10n/l10n.dart';
-import '../../../../shared/widgets/main_text.dart';
 import '../../../../shared/widgets/shared_widgets.dart';
 import '../../../address/domain/entities/address.dart';
 import '../../../laundry/data/module/laundry_model.dart';

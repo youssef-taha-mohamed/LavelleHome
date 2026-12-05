@@ -2155,4 +2155,40 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get offer_terms => 'الشروط والأحكام';
+
+  @override
+  String get plans_empty_title => 'لا توجد خطط اشتراك';
+
+  @override
+  String get plans_empty_message => 'لم تضف المغاسل خطط اشتراك بعد';
+
+  @override
+  String get plans_empty_laundry => 'هذه المغسلة لا تقدم خطط اشتراك حالياً';
+
+  @override
+  String get plan_details => 'تفاصيل الخطة';
+
+  @override
+  String get plan_price => 'السعر';
+
+  @override
+  String get plan_duration => 'المدة';
+
+  @override
+  String get plan_days_unit => 'يوماً';
+
+  @override
+  String get plan_benefits => 'مزايا الخطة';
+
+  @override
+  String get plan_view_details => 'عرض التفاصيل';
+
+  @override
+  String get plan_laundry_label => 'المغسلة المقدِّمة';
+
+  @override
+  String get plan_subscribe => 'اشترك الآن';
+
+  @override
+  String get plan_subscribe_soon => 'الاشتراك من التطبيق قريباً';
 }

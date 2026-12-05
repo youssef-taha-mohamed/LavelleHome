@@ -2173,4 +2173,42 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get offer_terms => 'Terms and conditions';
+
+  @override
+  String get plans_empty_title => 'No subscription plans';
+
+  @override
+  String get plans_empty_message =>
+      'Laundries haven\'t added subscription plans yet';
+
+  @override
+  String get plans_empty_laundry =>
+      'This laundry doesn\'t offer subscription plans right now';
+
+  @override
+  String get plan_details => 'Plan details';
+
+  @override
+  String get plan_price => 'Price';
+
+  @override
+  String get plan_duration => 'Duration';
+
+  @override
+  String get plan_days_unit => 'days';
+
+  @override
+  String get plan_benefits => 'Plan benefits';
+
+  @override
+  String get plan_view_details => 'View details';
+
+  @override
+  String get plan_laundry_label => 'Offered by';
+
+  @override
+  String get plan_subscribe => 'Subscribe now';
+
+  @override
+  String get plan_subscribe_soon => 'Subscribing from the app is coming soon';
 }

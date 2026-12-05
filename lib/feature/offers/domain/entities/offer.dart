@@ -24,6 +24,9 @@ class Offer {
   /// null = بدون تاريخ انتهاء
   final DateTime? validUntil;
 
+  /// معرّف خطة الاشتراك لو العرض من نوع اشتراك (لفتح تفاصيلها مباشرة)
+  final String? planId;
+
   /// شروط العرض كما يرسلها الـ backend (لا نخترع شروطاً). قد تكون فارغة.
   final List<String> terms;
 
@@ -38,6 +41,7 @@ class Offer {
     this.laundryName,
     this.services = const [],
     this.validUntil,
+    this.planId,
     this.terms = const [],
   });
 

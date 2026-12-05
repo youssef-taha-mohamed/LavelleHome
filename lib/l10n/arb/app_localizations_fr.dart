@@ -2211,4 +2211,43 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get offer_terms => 'Conditions';
+
+  @override
+  String get plans_empty_title => 'Aucune formule d\'abonnement';
+
+  @override
+  String get plans_empty_message =>
+      'Les blanchisseries n\'ont pas encore ajouté de formules d\'abonnement';
+
+  @override
+  String get plans_empty_laundry =>
+      'Cette blanchisserie ne propose pas de formule d\'abonnement pour le moment';
+
+  @override
+  String get plan_details => 'Détails de la formule';
+
+  @override
+  String get plan_price => 'Prix';
+
+  @override
+  String get plan_duration => 'Durée';
+
+  @override
+  String get plan_days_unit => 'jours';
+
+  @override
+  String get plan_benefits => 'Avantages de la formule';
+
+  @override
+  String get plan_view_details => 'Voir les détails';
+
+  @override
+  String get plan_laundry_label => 'Proposée par';
+
+  @override
+  String get plan_subscribe => 'S\'abonner';
+
+  @override
+  String get plan_subscribe_soon =>
+      'L\'abonnement depuis l\'application arrive bientôt';
 }

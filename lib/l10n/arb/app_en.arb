@@ -742,5 +742,17 @@
   "offer_applies_to": "Applies to",
   "offer_all_services": "All services",
   "offer_validity": "Offer period",
-  "offer_terms": "Terms and conditions"
+  "offer_terms": "Terms and conditions",
+  "plans_empty_title": "No subscription plans",
+  "plans_empty_message": "Laundries haven't added subscription plans yet",
+  "plans_empty_laundry": "This laundry doesn't offer subscription plans right now",
+  "plan_details": "Plan details",
+  "plan_price": "Price",
+  "plan_duration": "Duration",
+  "plan_days_unit": "days",
+  "plan_benefits": "Plan benefits",
+  "plan_view_details": "View details",
+  "plan_laundry_label": "Offered by",
+  "plan_subscribe": "Subscribe now",
+  "plan_subscribe_soon": "Subscribing from the app is coming soon"
 }

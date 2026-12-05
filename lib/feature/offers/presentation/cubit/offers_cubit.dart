@@ -1,4 +1,3 @@
-import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../../../shared/widgets/shared_widgets.dart';
 import '../../../laundry/domain/repository/laundry_repository.dart';
 import '../../data/repository/offers_repository.dart';

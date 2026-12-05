@@ -4203,6 +4203,78 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Terms and conditions'**
   String get offer_terms;
+
+  /// No description provided for @plans_empty_title.
+  ///
+  /// In en, this message translates to:
+  /// **'No subscription plans'**
+  String get plans_empty_title;
+
+  /// No description provided for @plans_empty_message.
+  ///
+  /// In en, this message translates to:
+  /// **'Laundries haven\'t added subscription plans yet'**
+  String get plans_empty_message;
+
+  /// No description provided for @plans_empty_laundry.
+  ///
+  /// In en, this message translates to:
+  /// **'This laundry doesn\'t offer subscription plans right now'**
+  String get plans_empty_laundry;
+
+  /// No description provided for @plan_details.
+  ///
+  /// In en, this message translates to:
+  /// **'Plan details'**
+  String get plan_details;
+
+  /// No description provided for @plan_price.
+  ///
+  /// In en, this message translates to:
+  /// **'Price'**
+  String get plan_price;
+
+  /// No description provided for @plan_duration.
+  ///
+  /// In en, this message translates to:
+  /// **'Duration'**
+  String get plan_duration;
+
+  /// No description provided for @plan_days_unit.
+  ///
+  /// In en, this message translates to:
+  /// **'days'**
+  String get plan_days_unit;
+
+  /// No description provided for @plan_benefits.
+  ///
+  /// In en, this message translates to:
+  /// **'Plan benefits'**
+  String get plan_benefits;
+
+  /// No description provided for @plan_view_details.
+  ///
+  /// In en, this message translates to:
+  /// **'View details'**
+  String get plan_view_details;
+
+  /// No description provided for @plan_laundry_label.
+  ///
+  /// In en, this message translates to:
+  /// **'Offered by'**
+  String get plan_laundry_label;
+
+  /// No description provided for @plan_subscribe.
+  ///
+  /// In en, this message translates to:
+  /// **'Subscribe now'**
+  String get plan_subscribe;
+
+  /// No description provided for @plan_subscribe_soon.
+  ///
+  /// In en, this message translates to:
+  /// **'Subscribing from the app is coming soon'**
+  String get plan_subscribe_soon;
 }
 
 class _AppLocalizationsDelegate

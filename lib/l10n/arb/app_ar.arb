@@ -628,5 +628,17 @@
   "offer_applies_to": "ينطبق على",
   "offer_all_services": "كل الخدمات",
   "offer_validity": "مدة العرض",
-  "offer_terms": "الشروط والأحكام"
+  "offer_terms": "الشروط والأحكام",
+  "plans_empty_title": "لا توجد خطط اشتراك",
+  "plans_empty_message": "لم تضف المغاسل خطط اشتراك بعد",
+  "plans_empty_laundry": "هذه المغسلة لا تقدم خطط اشتراك حالياً",
+  "plan_details": "تفاصيل الخطة",
+  "plan_price": "السعر",
+  "plan_duration": "المدة",
+  "plan_days_unit": "يوماً",
+  "plan_benefits": "مزايا الخطة",
+  "plan_view_details": "عرض التفاصيل",
+  "plan_laundry_label": "المغسلة المقدِّمة",
+  "plan_subscribe": "اشترك الآن",
+  "plan_subscribe_soon": "الاشتراك من التطبيق قريباً"
 }

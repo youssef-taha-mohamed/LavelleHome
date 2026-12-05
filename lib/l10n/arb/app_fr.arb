@@ -742,5 +742,17 @@
   "offer_applies_to": "S'applique à",
   "offer_all_services": "Tous les services",
   "offer_validity": "Période de l'offre",
-  "offer_terms": "Conditions"
+  "offer_terms": "Conditions",
+  "plans_empty_title": "Aucune formule d'abonnement",
+  "plans_empty_message": "Les blanchisseries n'ont pas encore ajouté de formules d'abonnement",
+  "plans_empty_laundry": "Cette blanchisserie ne propose pas de formule d'abonnement pour le moment",
+  "plan_details": "Détails de la formule",
+  "plan_price": "Prix",
+  "plan_duration": "Durée",
+  "plan_days_unit": "jours",
+  "plan_benefits": "Avantages de la formule",
+  "plan_view_details": "Voir les détails",
+  "plan_laundry_label": "Proposée par",
+  "plan_subscribe": "S'abonner",
+  "plan_subscribe_soon": "L'abonnement depuis l'application arrive bientôt"
 }

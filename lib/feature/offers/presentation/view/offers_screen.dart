@@ -1,16 +1,11 @@
 import '../../../../shared/widgets/shared_widgets.dart';
 import '../../../botttom_nav_bar/provider/nav_bar.dart';
+import '../../../subscriptions/presentation/view/subscription_plans_screen.dart';
 import '../../data/repository/offers_repository.dart';
 import '../cubit/offers_cubit.dart';
 import 'offer_details_screen.dart';
 import 'widgets/offer_actions.dart';
 import 'widgets/offer_card.dart';
-
-void _comingSoon(BuildContext context, String step) {
-  ScaffoldMessenger.of(
-    context,
-  ).showSnackBar(SnackBar(content: Text('$step — next step')));
-}
 
 /// تبويب "العروض". متاح للضيف أيضاً (تصفح فقط).
 class OffersScreen extends StatelessWidget {
@@ -70,12 +65,8 @@ class _OffersView extends StatelessWidget {
                         const SizedBox(height: 22),
                         _FilterTabs(state: state),
                         const SizedBox(height: 16),
-                        // TODO(خطوة 18): افتح قائمة خطط الاشتراك
                         _PlansEntry(
-                          onTap: () => _comingSoon(
-                            context,
-                            'Step 18 · Subscription plans',
-                          ),
+                          onTap: () => openSubscriptionPlans(context),
                         ),
                         const SizedBox(height: 16),
                         _OffersBody(state: state),
