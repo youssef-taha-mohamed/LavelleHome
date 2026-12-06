@@ -2191,4 +2191,38 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get plan_subscribe_soon => 'الاشتراك من التطبيق قريباً';
+
+  @override
+  String get profile_account_section => 'الحساب';
+
+  @override
+  String get profile_personal_info => 'البيانات الشخصية';
+
+  @override
+  String get profile_saved_addresses => 'العناوين المحفوظة';
+
+  @override
+  String get profile_change_password => 'تغيير كلمة المرور';
+
+  @override
+  String get profile_preferences_section => 'التفضيلات';
+
+  @override
+  String get profile_language_theme => 'اللغة والمظهر';
+
+  @override
+  String get profile_help_section => 'المساعدة';
+
+  @override
+  String get profile_support => 'الدعم والمساعدة';
+
+  @override
+  String get profile_load_failed => 'تعذّر تحميل الملف الشخصي';
+
+  @override
+  String get guest_profile_title => 'أهلاً بك في لافيل';
+
+  @override
+  String get guest_profile_message =>
+      'سجّل الدخول أو أنشئ حساباً لإدارة بياناتك وعناوينك وطلباتك';
 }

@@ -754,5 +754,16 @@
   "plan_view_details": "View details",
   "plan_laundry_label": "Offered by",
   "plan_subscribe": "Subscribe now",
-  "plan_subscribe_soon": "Subscribing from the app is coming soon"
+  "plan_subscribe_soon": "Subscribing from the app is coming soon",
+  "profile_account_section": "Account",
+  "profile_personal_info": "Personal information",
+  "profile_saved_addresses": "Saved addresses",
+  "profile_change_password": "Change password",
+  "profile_preferences_section": "Preferences",
+  "profile_language_theme": "Language & theme",
+  "profile_help_section": "Help",
+  "profile_support": "Help & support",
+  "profile_load_failed": "Couldn't load profile",
+  "guest_profile_title": "Welcome to Lavelle",
+  "guest_profile_message": "Sign in or create an account to manage your profile, addresses, and orders"
 }

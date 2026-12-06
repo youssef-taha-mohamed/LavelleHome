@@ -754,5 +754,16 @@
   "plan_view_details": "Voir les détails",
   "plan_laundry_label": "Proposée par",
   "plan_subscribe": "S'abonner",
-  "plan_subscribe_soon": "L'abonnement depuis l'application arrive bientôt"
+  "plan_subscribe_soon": "L'abonnement depuis l'application arrive bientôt",
+  "profile_account_section": "Compte",
+  "profile_personal_info": "Informations personnelles",
+  "profile_saved_addresses": "Adresses enregistrées",
+  "profile_change_password": "Changer le mot de passe",
+  "profile_preferences_section": "Préférences",
+  "profile_language_theme": "Langue et thème",
+  "profile_help_section": "Aide",
+  "profile_support": "Aide et support",
+  "profile_load_failed": "Impossible de charger le profil",
+  "guest_profile_title": "Bienvenue sur Lavelle",
+  "guest_profile_message": "Connectez-vous ou créez un compte pour gérer votre profil, vos adresses et vos commandes"
 }

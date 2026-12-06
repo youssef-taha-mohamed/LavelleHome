@@ -640,5 +640,16 @@
   "plan_view_details": "عرض التفاصيل",
   "plan_laundry_label": "المغسلة المقدِّمة",
   "plan_subscribe": "اشترك الآن",
-  "plan_subscribe_soon": "الاشتراك من التطبيق قريباً"
+  "plan_subscribe_soon": "الاشتراك من التطبيق قريباً",
+  "profile_account_section": "الحساب",
+  "profile_personal_info": "البيانات الشخصية",
+  "profile_saved_addresses": "العناوين المحفوظة",
+  "profile_change_password": "تغيير كلمة المرور",
+  "profile_preferences_section": "التفضيلات",
+  "profile_language_theme": "اللغة والمظهر",
+  "profile_help_section": "المساعدة",
+  "profile_support": "الدعم والمساعدة",
+  "profile_load_failed": "تعذّر تحميل الملف الشخصي",
+  "guest_profile_title": "أهلاً بك في لافيل",
+  "guest_profile_message": "سجّل الدخول أو أنشئ حساباً لإدارة بياناتك وعناوينك وطلباتك"
 }

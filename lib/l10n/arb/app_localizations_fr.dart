@@ -2250,4 +2250,38 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get plan_subscribe_soon =>
       'L\'abonnement depuis l\'application arrive bientôt';
+
+  @override
+  String get profile_account_section => 'Compte';
+
+  @override
+  String get profile_personal_info => 'Informations personnelles';
+
+  @override
+  String get profile_saved_addresses => 'Adresses enregistrées';
+
+  @override
+  String get profile_change_password => 'Changer le mot de passe';
+
+  @override
+  String get profile_preferences_section => 'Préférences';
+
+  @override
+  String get profile_language_theme => 'Langue et thème';
+
+  @override
+  String get profile_help_section => 'Aide';
+
+  @override
+  String get profile_support => 'Aide et support';
+
+  @override
+  String get profile_load_failed => 'Impossible de charger le profil';
+
+  @override
+  String get guest_profile_title => 'Bienvenue sur Lavelle';
+
+  @override
+  String get guest_profile_message =>
+      'Connectez-vous ou créez un compte pour gérer votre profil, vos adresses et vos commandes';
 }

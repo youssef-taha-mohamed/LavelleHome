@@ -4275,6 +4275,72 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Subscribing from the app is coming soon'**
   String get plan_subscribe_soon;
+
+  /// No description provided for @profile_account_section.
+  ///
+  /// In en, this message translates to:
+  /// **'Account'**
+  String get profile_account_section;
+
+  /// No description provided for @profile_personal_info.
+  ///
+  /// In en, this message translates to:
+  /// **'Personal information'**
+  String get profile_personal_info;
+
+  /// No description provided for @profile_saved_addresses.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved addresses'**
+  String get profile_saved_addresses;
+
+  /// No description provided for @profile_change_password.
+  ///
+  /// In en, this message translates to:
+  /// **'Change password'**
+  String get profile_change_password;
+
+  /// No description provided for @profile_preferences_section.
+  ///
+  /// In en, this message translates to:
+  /// **'Preferences'**
+  String get profile_preferences_section;
+
+  /// No description provided for @profile_language_theme.
+  ///
+  /// In en, this message translates to:
+  /// **'Language & theme'**
+  String get profile_language_theme;
+
+  /// No description provided for @profile_help_section.
+  ///
+  /// In en, this message translates to:
+  /// **'Help'**
+  String get profile_help_section;
+
+  /// No description provided for @profile_support.
+  ///
+  /// In en, this message translates to:
+  /// **'Help & support'**
+  String get profile_support;
+
+  /// No description provided for @profile_load_failed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t load profile'**
+  String get profile_load_failed;
+
+  /// No description provided for @guest_profile_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Welcome to Lavelle'**
+  String get guest_profile_title;
+
+  /// No description provided for @guest_profile_message.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in or create an account to manage your profile, addresses, and orders'**
+  String get guest_profile_message;
 }
 
 class _AppLocalizationsDelegate

@@ -2211,4 +2211,38 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get plan_subscribe_soon => 'Subscribing from the app is coming soon';
+
+  @override
+  String get profile_account_section => 'Account';
+
+  @override
+  String get profile_personal_info => 'Personal information';
+
+  @override
+  String get profile_saved_addresses => 'Saved addresses';
+
+  @override
+  String get profile_change_password => 'Change password';
+
+  @override
+  String get profile_preferences_section => 'Preferences';
+
+  @override
+  String get profile_language_theme => 'Language & theme';
+
+  @override
+  String get profile_help_section => 'Help';
+
+  @override
+  String get profile_support => 'Help & support';
+
+  @override
+  String get profile_load_failed => 'Couldn\'t load profile';
+
+  @override
+  String get guest_profile_title => 'Welcome to Lavelle';
+
+  @override
+  String get guest_profile_message =>
+      'Sign in or create an account to manage your profile, addresses, and orders';
 }

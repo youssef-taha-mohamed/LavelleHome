@@ -4,6 +4,7 @@ import '../../core/enums/enums.dart';
 import '../../core/service/deep_link_service.dart';
 import '../../core/utils/styles_link.dart';
 import '../../shared/widgets/shared_widgets.dart';
+import '../account/presentation/view/profile_screen.dart';
 import '../laundry/presentation/view/laundry_screen.dart';
 import '../my_orders/presentation/view/my_orders_screen.dart';
 import '../offers/presentation/view/offers_screen.dart';
@@ -44,7 +45,6 @@ class _BottomNavBarState extends State<BottomNavBar> {
   }
 
   Widget _screenFor(int index, BuildContext context) {
-    final l10n = context.l10n;
     switch (index) {
       case NavTab.home:
         return HomeScreen();
@@ -53,12 +53,7 @@ class _BottomNavBarState extends State<BottomNavBar> {
       case NavTab.offers:
         return const OffersScreen();
       default:
-        // TODO(خطوة 19): return const ProfileScreen();
-        return _TabPlaceholder(
-          icon: Icons.person_rounded,
-          title: l10n.nav_profile,
-          note: 'Step 19 · Profile',
-        );
+        return const ProfileScreen();
     }
   }
 
@@ -134,11 +129,6 @@ class _BottomNavBarState extends State<BottomNavBar> {
     );
   }
 }
-
-// ═════════════════════════════════════════════════════════════
-// شريط التنقل السفلي
-// ═════════════════════════════════════════════════════════════
-
 class _LavelleBottomBar extends StatelessWidget {
   final int currentIndex;
   final int ordersBadge;
@@ -309,26 +299,6 @@ class _NavItem extends StatelessWidget {
           ],
         ),
       ),
-    );
-  }
-}
-
-/// مكان مؤقت لكل تبويب حتى تُسلَّم شاشته الحقيقية
-class _TabPlaceholder extends StatelessWidget {
-  final IconData icon;
-  final String title;
-  final String note;
-
-  const _TabPlaceholder({
-    required this.icon,
-    required this.title,
-    required this.note,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    return SafeArea(
-      child: LavelleStateView(icon: icon, title: title, message: note),
     );
   }
 }
