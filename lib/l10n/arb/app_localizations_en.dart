@@ -2245,4 +2245,19 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get guest_profile_message =>
       'Sign in or create an account to manage your profile, addresses, and orders';
+
+  @override
+  String get profile_member_badge => 'Lavelle Member';
+
+  @override
+  String get profile_points_label => 'Points';
+
+  @override
+  String get profile_rewards_title => 'Lavelle Rewards';
+
+  @override
+  String get profile_rewards_subtitle => '60 pts away from a free wash';
+
+  @override
+  String get profile_invite_friends => 'Invite friends';
 }

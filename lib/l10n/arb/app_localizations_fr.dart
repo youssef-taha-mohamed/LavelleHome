@@ -2284,4 +2284,20 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get guest_profile_message =>
       'Connectez-vous ou créez un compte pour gérer votre profil, vos adresses et vos commandes';
+
+  @override
+  String get profile_member_badge => 'Membre Lavelle';
+
+  @override
+  String get profile_points_label => 'Points';
+
+  @override
+  String get profile_rewards_title => 'Récompenses Lavelle';
+
+  @override
+  String get profile_rewards_subtitle =>
+      'Plus que 60 pts pour un lavage gratuit';
+
+  @override
+  String get profile_invite_friends => 'Inviter des amis';
 }

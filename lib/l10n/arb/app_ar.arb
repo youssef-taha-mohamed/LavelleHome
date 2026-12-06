@@ -651,5 +651,10 @@
   "profile_support": "الدعم والمساعدة",
   "profile_load_failed": "تعذّر تحميل الملف الشخصي",
   "guest_profile_title": "أهلاً بك في لافيل",
-  "guest_profile_message": "سجّل الدخول أو أنشئ حساباً لإدارة بياناتك وعناوينك وطلباتك"
+  "guest_profile_message": "سجّل الدخول أو أنشئ حساباً لإدارة بياناتك وعناوينك وطلباتك",
+  "profile_member_badge": "عضو لافيل",
+  "profile_points_label": "نقطة",
+  "profile_rewards_title": "مكافآت لافيل",
+  "profile_rewards_subtitle": "متبقي 60 نقطة على غسلة مجانية",
+  "profile_invite_friends": "دعوة الأصدقاء"
 }

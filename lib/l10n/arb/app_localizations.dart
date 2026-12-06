@@ -4341,6 +4341,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Sign in or create an account to manage your profile, addresses, and orders'**
   String get guest_profile_message;
+
+  /// No description provided for @profile_member_badge.
+  ///
+  /// In en, this message translates to:
+  /// **'Lavelle Member'**
+  String get profile_member_badge;
+
+  /// No description provided for @profile_points_label.
+  ///
+  /// In en, this message translates to:
+  /// **'Points'**
+  String get profile_points_label;
+
+  /// No description provided for @profile_rewards_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Lavelle Rewards'**
+  String get profile_rewards_title;
+
+  /// No description provided for @profile_rewards_subtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'60 pts away from a free wash'**
+  String get profile_rewards_subtitle;
+
+  /// No description provided for @profile_invite_friends.
+  ///
+  /// In en, this message translates to:
+  /// **'Invite friends'**
+  String get profile_invite_friends;
 }
 
 class _AppLocalizationsDelegate

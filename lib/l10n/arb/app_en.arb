@@ -765,5 +765,10 @@
   "profile_support": "Help & support",
   "profile_load_failed": "Couldn't load profile",
   "guest_profile_title": "Welcome to Lavelle",
-  "guest_profile_message": "Sign in or create an account to manage your profile, addresses, and orders"
+  "guest_profile_message": "Sign in or create an account to manage your profile, addresses, and orders",
+  "profile_member_badge": "Lavelle Member",
+  "profile_points_label": "Points",
+  "profile_rewards_title": "Lavelle Rewards",
+  "profile_rewards_subtitle": "60 pts away from a free wash",
+  "profile_invite_friends": "Invite friends"
 }

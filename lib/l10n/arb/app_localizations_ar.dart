@@ -2225,4 +2225,19 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get guest_profile_message =>
       'سجّل الدخول أو أنشئ حساباً لإدارة بياناتك وعناوينك وطلباتك';
+
+  @override
+  String get profile_member_badge => 'عضو لافيل';
+
+  @override
+  String get profile_points_label => 'نقطة';
+
+  @override
+  String get profile_rewards_title => 'مكافآت لافيل';
+
+  @override
+  String get profile_rewards_subtitle => 'متبقي 60 نقطة على غسلة مجانية';
+
+  @override
+  String get profile_invite_friends => 'دعوة الأصدقاء';
 }

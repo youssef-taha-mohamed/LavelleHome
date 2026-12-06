@@ -765,5 +765,10 @@
   "profile_support": "Aide et support",
   "profile_load_failed": "Impossible de charger le profil",
   "guest_profile_title": "Bienvenue sur Lavelle",
-  "guest_profile_message": "Connectez-vous ou créez un compte pour gérer votre profil, vos adresses et vos commandes"
+  "guest_profile_message": "Connectez-vous ou créez un compte pour gérer votre profil, vos adresses et vos commandes",
+  "profile_member_badge": "Membre Lavelle",
+  "profile_points_label": "Points",
+  "profile_rewards_title": "Récompenses Lavelle",
+  "profile_rewards_subtitle": "Plus que 60 pts pour un lavage gratuit",
+  "profile_invite_friends": "Inviter des amis"
 }
